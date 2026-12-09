@@ -72,8 +72,6 @@ class RegistrationWorkflowTests(APITestCase):
         self.assertEqual(set(user.legal_acceptances.values_list("document_id", flat=True)), {self.terms.pk, self.privacy.pk})
         self.assertEqual(user.legal_acceptances.values("accepted_at").distinct().count(), 1)
         self.assertNotIn("username", response.data["user"])
-        self.assertFalse(user.accepted_terms)  # Campo exclusivamente histórico.
-        self.assertIsNone(user.terms_accepted_at)
         with self.assertRaises(FieldDoesNotExist):
             User._meta.get_field("username")
 

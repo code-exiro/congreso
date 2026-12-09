@@ -21,18 +21,11 @@ class CustomUserAdmin(UserAdmin):
         ("Información personal", {"fields": ("first_name", "last_name", "maternal_last_name")}),
         ("Permisos de Django", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         ("Fechas", {"fields": ("last_login", "created_at")}),
-        ("Aceptaciones anteriores al versionado (histórico)", {
-            "classes": ("collapse",),
-            "fields": ("accepted_terms", "accepted_privacy_notice", "terms_accepted_at", "privacy_notice_accepted_at"),
-        }),
     )
     add_fieldsets = ((None, {"classes": ("wide",), "fields": (
         "email", "first_name", "last_name", "maternal_last_name", "password1", "password2",
     )}),)
-    readonly_fields = (
-        "last_login", "created_at", "accepted_terms",
-        "accepted_privacy_notice", "terms_accepted_at", "privacy_notice_accepted_at",
-    )
+    readonly_fields = ("last_login", "created_at")
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)

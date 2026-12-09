@@ -29,10 +29,7 @@ class User(AbstractUser):
 
     # Histórico anterior al versionado. Las nuevas aceptaciones se guardan en
     # UserLegalDocument; estos campos se conservan para no perder información.
-    accepted_terms = models.BooleanField(default=False, db_column="terminos_condiciones", verbose_name="aceptó términos y condiciones")
-    accepted_privacy_notice = models.BooleanField(default=False, db_column="aviso_privacidad", verbose_name="aceptó aviso de privacidad")
-    terms_accepted_at = models.DateTimeField(null=True, blank=True, db_column="fecha_terminos")
-    privacy_notice_accepted_at = models.DateTimeField(null=True, blank=True, db_column="fecha_aviso_privacidad")
+    # La aceptación de términos y aviso de privacidad se guarda en UsuarioDocumentoLegal (con versión y fecha).
     # PROPUESTO (no está en el diccionario): confirmación de mayoría de edad al registrarse.
     confirmed_adult = models.BooleanField(default=False, db_column="mayor_edad", verbose_name="confirmó mayoría de edad")
     adult_confirmed_at = models.DateTimeField(null=True, blank=True, db_column="fecha_mayor_edad", verbose_name="fecha de confirmación de mayoría de edad")
