@@ -7,22 +7,36 @@ from django.utils import timezone
 
 from .managers import UserManager
 
+# Las tablas y columnas siguen el diagrama "BASE DE DATOS CONING" (db_table / db_column).
+# Los nombres de los atributos en Python no cambian, para no tocar la API ni el frontend.
+
 
 class User(AbstractUser):
+    """Usuario."""
+
+    id = models.BigAutoField(primary_key=True, db_column="id_usuario")
     username = None
-    email = models.EmailField(unique=True, verbose_name="correo electrónico")
-    maternal_last_name = models.CharField(max_length=150, blank=True, verbose_name="apellido materno")
+    date_joined = None  # se usa created_at (fecha_registro)
+    password = models.CharField(max_length=128, db_column="contrasenia", verbose_name="contraseña")
+    last_login = models.DateTimeField(null=True, blank=True, db_column="ultimo_acceso", verbose_name="último acceso")
+    first_name = models.CharField(max_length=150, blank=True, db_column="nombre_usuario", verbose_name="nombre")
+    last_name = models.CharField(max_length=150, blank=True, db_column="apellido_paterno", verbose_name="apellido paterno")
+    is_active = models.BooleanField(default=True, db_column="activo", verbose_name="activo")
+    is_staff = models.BooleanField(default=False, db_column="es_staff", verbose_name="es staff")
+    is_superuser = models.BooleanField(default=False, db_column="es_superusuario", verbose_name="es superusuario")
+    email = models.EmailField(unique=True, db_column="correo", verbose_name="correo electrónico")
+    maternal_last_name = models.CharField(max_length=150, blank=True, db_column="apellido_materno", verbose_name="apellido materno")
 
     # Histórico anterior al versionado. Las nuevas aceptaciones se guardan en
     # UserLegalDocument; estos campos se conservan para no perder información.
-    accepted_terms = models.BooleanField(default=False, verbose_name="aceptó términos y condiciones")
-    accepted_privacy_notice = models.BooleanField(default=False, verbose_name="aceptó aviso de privacidad")
-    terms_accepted_at = models.DateTimeField(null=True, blank=True)
-    privacy_notice_accepted_at = models.DateTimeField(null=True, blank=True)
+    accepted_terms = models.BooleanField(default=False, db_column="terminos_condiciones", verbose_name="aceptó términos y condiciones")
+    accepted_privacy_notice = models.BooleanField(default=False, db_column="aviso_privacidad", verbose_name="aceptó aviso de privacidad")
+    terms_accepted_at = models.DateTimeField(null=True, blank=True, db_column="fecha_terminos")
+    privacy_notice_accepted_at = models.DateTimeField(null=True, blank=True, db_column="fecha_aviso_privacidad")
     # PROPUESTO (no está en el diccionario): confirmación de mayoría de edad al registrarse.
-    confirmed_adult = models.BooleanField(default=False, verbose_name="confirmó mayoría de edad")
-    adult_confirmed_at = models.DateTimeField(null=True, blank=True, verbose_name="fecha de confirmación de mayoría de edad")
-    created_at = models.DateTimeField(auto_now_add=True)
+    confirmed_adult = models.BooleanField(default=False, db_column="mayor_edad", verbose_name="confirmó mayoría de edad")
+    adult_confirmed_at = models.DateTimeField(null=True, blank=True, db_column="fecha_mayor_edad", verbose_name="fecha de confirmación de mayoría de edad")
+    created_at = models.DateTimeField(auto_now_add=True, db_column="fecha_registro")
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
@@ -43,24 +57,30 @@ class User(AbstractUser):
         return self.email
 
     class Meta(AbstractUser.Meta):
+        db_table = "Usuario"
         constraints = [models.UniqueConstraint(Lower("email"), name="unique_user_email_ci")]
 
 
 class Profile(models.Model):
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile", verbose_name="usuario")
-    state = models.ForeignKey("catalogs.State", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, verbose_name="estado")
-    institution = models.ForeignKey("catalogs.Institution", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, verbose_name="institución")
-    campus = models.ForeignKey("catalogs.Campus", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, verbose_name="campus")
-    academic_level = models.ForeignKey("catalogs.AcademicLevel", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, verbose_name="nivel académico")
-    academic_status = models.ForeignKey("catalogs.AcademicStatus", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, verbose_name="estatus académico")
-    dialing_code = models.CharField(max_length=50, blank=True, verbose_name="lada")
-    profile_picture = models.ImageField(upload_to="profiles/", null=True, blank=True, verbose_name="foto de perfil")
-    mobile_phone = models.CharField(max_length=20, blank=True, verbose_name="teléfono móvil")
-    phone = models.CharField(max_length=20, blank=True, verbose_name="teléfono fijo")
-    biography = models.TextField(blank=True, verbose_name="semblanza")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    is_complete = models.BooleanField(default=False, editable=False, verbose_name="perfil completo")
+    """Perfil."""
+
+    id = models.BigAutoField(primary_key=True, db_column="id_perfil")
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile", db_column="id_usuario", verbose_name="usuario")
+    state = models.ForeignKey("catalogs.State", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_estado", verbose_name="estado")
+    institution = models.ForeignKey("catalogs.Institution", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_institucion", verbose_name="institución")
+    campus = models.ForeignKey("catalogs.Campus", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_campus", verbose_name="campus")
+    academic_level = models.ForeignKey("catalogs.AcademicLevel", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_nivel", verbose_name="nivel académico")
+    academic_status = models.ForeignKey("catalogs.AcademicStatus", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_estatus", verbose_name="estatus académico")
+    # Antes era texto libre (dialing_code); ahora es llave foránea a Lada, como pide el diagrama.
+    # La API sigue recibiendo y devolviendo los dígitos en "dialing_code" (ver ProfileSerializer).
+    lada = models.ForeignKey("catalogs.DialingCode", on_delete=models.PROTECT, related_name="profiles", null=True, blank=True, db_column="id_lada", verbose_name="lada")
+    profile_picture = models.ImageField(upload_to="profiles/", null=True, blank=True, db_column="foto_perfil", verbose_name="foto de perfil")
+    mobile_phone = models.CharField(max_length=20, blank=True, db_column="telefono_movil", verbose_name="teléfono móvil")
+    phone = models.CharField(max_length=20, blank=True, db_column="telefono_fijo", verbose_name="teléfono fijo")
+    biography = models.TextField(blank=True, db_column="semblanza", verbose_name="semblanza")
+    created_at = models.DateTimeField(auto_now_add=True, db_column="fecha_perfil")
+    updated_at = models.DateTimeField(auto_now=True, db_column="fecha_actualizacion")
+    is_complete = models.BooleanField(default=False, editable=False, db_column="perfil_completo", verbose_name="perfil completo")
 
     def calculate_is_complete(self):
         return bool(
@@ -82,119 +102,147 @@ class Profile(models.Model):
         return f"Perfil de {self.user.email}"
 
     class Meta:
+        db_table = "Perfil"
         verbose_name = "perfil"
         verbose_name_plural = "perfiles"
 
 
 class UserArea(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="user_areas", verbose_name="usuario")
-    area = models.ForeignKey("catalogs.Area", on_delete=models.PROTECT, related_name="user_areas", verbose_name="área")
-    created_at = models.DateTimeField(auto_now_add=True)
+    """UsuarioArea. Llave compuesta (id_usuario, id_area)."""
+
+    pk = models.CompositePrimaryKey("user_id", "area_id")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="user_areas", db_column="id_usuario", verbose_name="usuario")
+    area = models.ForeignKey("catalogs.Area", on_delete=models.PROTECT, related_name="user_areas", db_column="id_area", verbose_name="área")
+    created_at = models.DateTimeField(auto_now_add=True, db_column="fecha_registro")
 
     def __str__(self):
         return f"{self.user.email} - {self.area.name}"
 
     class Meta:
+        db_table = "UsuarioArea"
         verbose_name = "área de usuario"
         verbose_name_plural = "áreas de usuario"
-        constraints = [models.UniqueConstraint(fields=["user", "area"], name="unique_user_area")]
 
 
 class Role(models.Model):
-    name = models.CharField(max_length=100, unique=True, verbose_name="nombre del rol")
-    description = models.TextField(blank=True, verbose_name="descripción")
-    is_active = models.BooleanField(default=True, verbose_name="activo")
+    """Rol."""
+
+    id = models.BigAutoField(primary_key=True, db_column="id_rol")
+    name = models.CharField(max_length=100, unique=True, db_column="nombre_rol", verbose_name="nombre del rol")
+    description = models.TextField(blank=True, db_column="descripcion_rol", verbose_name="descripción")
+    is_active = models.BooleanField(default=True, db_column="activo", verbose_name="activo")
 
     def __str__(self):
         return self.name
 
     class Meta:
+        db_table = "Rol"
         verbose_name = "rol"
         verbose_name_plural = "roles"
         ordering = ["name"]
 
 
 class Privilege(models.Model):
-    code = models.CharField(max_length=100, unique=True, verbose_name="clave del privilegio")
-    name = models.CharField(max_length=150, verbose_name="nombre del privilegio")
-    description = models.TextField(blank=True, verbose_name="descripción")
+    """Privilegio."""
+
+    id = models.BigAutoField(primary_key=True, db_column="id_privilegio")
+    code = models.CharField(max_length=100, unique=True, db_column="clave_privilegio", verbose_name="clave del privilegio")
+    name = models.CharField(max_length=150, db_column="nombre_privilegio", verbose_name="nombre del privilegio")
+    description = models.TextField(blank=True, db_column="descripcion_privilegio", verbose_name="descripción")
 
     def __str__(self):
         return self.name
 
     class Meta:
+        db_table = "Privilegio"
         verbose_name = "privilegio"
         verbose_name_plural = "privilegios"
         ordering = ["name"]
 
 
 class UserRole(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="user_roles", verbose_name="usuario")
-    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="user_roles", verbose_name="rol")
-    assigned_at = models.DateTimeField(auto_now_add=True)
+    """UsuarioRol. Llave compuesta (id_usuario, id_rol)."""
+
+    pk = models.CompositePrimaryKey("user_id", "role_id")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="user_roles", db_column="id_usuario", verbose_name="usuario")
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="user_roles", db_column="id_rol", verbose_name="rol")
+    assigned_at = models.DateTimeField(auto_now_add=True, db_column="fecha_asignacion")
 
     def __str__(self):
         return f"{self.user.email} - {self.role.name}"
 
     class Meta:
+        db_table = "UsuarioRol"
         verbose_name = "rol de usuario"
         verbose_name_plural = "roles de usuario"
-        constraints = [models.UniqueConstraint(fields=["user", "role"], name="unique_user_role")]
 
 
 class RolePrivilege(models.Model):
-    role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="role_privileges", verbose_name="rol")
-    privilege = models.ForeignKey(Privilege, on_delete=models.PROTECT, related_name="role_privileges", verbose_name="privilegio")
+    """RolPrivilegio. Llave compuesta (id_rol, id_privilegio)."""
+
+    pk = models.CompositePrimaryKey("role_id", "privilege_id")
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="role_privileges", db_column="id_rol", verbose_name="rol")
+    privilege = models.ForeignKey(Privilege, on_delete=models.PROTECT, related_name="role_privileges", db_column="id_privilegio", verbose_name="privilegio")
 
     def __str__(self):
         return f"{self.role.name} - {self.privilege.name}"
 
     class Meta:
+        db_table = "RolPrivilegio"
         verbose_name = "privilegio de rol"
         verbose_name_plural = "privilegios de rol"
-        constraints = [models.UniqueConstraint(fields=["role", "privilege"], name="unique_role_privilege")]
 
 
 class Menu(models.Model):
-    name = models.CharField(max_length=150, verbose_name="nombre del menú")
-    route = models.CharField(max_length=255, unique=True, verbose_name="ruta")
-    icon = models.CharField(max_length=100, blank=True, verbose_name="icono")
-    order = models.PositiveIntegerField(default=0, verbose_name="orden")
-    is_active = models.BooleanField(default=True, verbose_name="activo")
+    """Menu (agregar al diagrama)."""
+
+    id = models.BigAutoField(primary_key=True, db_column="id_menu")
+    name = models.CharField(max_length=150, db_column="nombre_menu", verbose_name="nombre del menú")
+    route = models.CharField(max_length=255, unique=True, db_column="ruta_menu", verbose_name="ruta")
+    icon = models.CharField(max_length=100, blank=True, db_column="icono_menu", verbose_name="icono")
+    order = models.PositiveIntegerField(default=0, db_column="orden_menu", verbose_name="orden")
+    is_active = models.BooleanField(default=True, db_column="activo", verbose_name="activo")
 
     def __str__(self):
         return self.name
 
     class Meta:
+        db_table = "Menu"
         verbose_name = "menú"
         verbose_name_plural = "menús"
         ordering = ["order", "id"]
 
 
 class MenuPrivilege(models.Model):
-    menu = models.ForeignKey(Menu, on_delete=models.CASCADE, related_name="menu_privileges", verbose_name="menú")
-    privilege = models.ForeignKey(Privilege, on_delete=models.PROTECT, related_name="menu_privileges", verbose_name="privilegio")
+    """MenuPrivilegio (agregar al diagrama). Llave compuesta (id_menu, id_privilegio)."""
+
+    pk = models.CompositePrimaryKey("menu_id", "privilege_id")
+    menu = models.ForeignKey(Menu, on_delete=models.CASCADE, related_name="menu_privileges", db_column="id_menu", verbose_name="menú")
+    privilege = models.ForeignKey(Privilege, on_delete=models.PROTECT, related_name="menu_privileges", db_column="id_privilegio", verbose_name="privilegio")
 
     def __str__(self):
         return f"{self.menu.name} - {self.privilege.code}"
 
     class Meta:
+        db_table = "MenuPrivilegio"
         verbose_name = "privilegio de menú"
         verbose_name_plural = "privilegios de menú"
-        constraints = [models.UniqueConstraint(fields=["menu", "privilege"], name="unique_menu_privilege")]
 
 
 class LegalDocument(models.Model):
+    """DocumentoLegal (agregar al diagrama)."""
+
     class Type(models.TextChoices):
         TERMS = "TERMS", "Términos y condiciones"
         PRIVACY_NOTICE = "PRIVACY_NOTICE", "Aviso de privacidad"
 
-    type = models.CharField(max_length=30, choices=Type.choices, verbose_name="tipo")
-    version = models.CharField(max_length=50, verbose_name="versión")
-    name = models.CharField(max_length=255, verbose_name="nombre del documento")
-    file = models.FileField(upload_to="legal_documents/%Y/%m/", verbose_name="archivo")
-    published_at = models.DateTimeField(default=timezone.now, verbose_name="fecha de publicación")
-    is_active = models.BooleanField(default=False, verbose_name="activo")
+    id = models.BigAutoField(primary_key=True, db_column="id_documento_legal")
+    type = models.CharField(max_length=30, choices=Type.choices, db_column="tipo_documento_legal", verbose_name="tipo")
+    version = models.CharField(max_length=50, db_column="version_documento_legal", verbose_name="versión")
+    name = models.CharField(max_length=255, db_column="nombre_documento_legal", verbose_name="nombre del documento")
+    file = models.FileField(upload_to="legal_documents/%Y/%m/", db_column="archivo_documento_legal", verbose_name="archivo")
+    published_at = models.DateTimeField(default=timezone.now, db_column="fecha_publicacion", verbose_name="fecha de publicación")
+    is_active = models.BooleanField(default=False, db_column="activo", verbose_name="activo")
 
     def clean(self):
         super().clean()
@@ -213,6 +261,7 @@ class LegalDocument(models.Model):
         return f"{self.get_type_display()} — {self.version}"
 
     class Meta:
+        db_table = "DocumentoLegal"
         verbose_name = "documento legal"
         verbose_name_plural = "documentos legales"
         ordering = ["type", "-published_at", "-id"]
@@ -223,13 +272,17 @@ class LegalDocument(models.Model):
 
 
 class UserLegalDocument(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="legal_acceptances", verbose_name="usuario")
-    document = models.ForeignKey(LegalDocument, on_delete=models.PROTECT, related_name="user_acceptances", verbose_name="documento legal")
-    accepted_at = models.DateTimeField(default=timezone.now, editable=False, verbose_name="fecha de aceptación")
+    """UsuarioDocumentoLegal (agregar al diagrama). Llave compuesta (id_usuario, id_documento_legal)."""
+
+    pk = models.CompositePrimaryKey("user_id", "document_id")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="legal_acceptances", db_column="id_usuario", verbose_name="usuario")
+    document = models.ForeignKey(LegalDocument, on_delete=models.PROTECT, related_name="user_acceptances", db_column="id_documento_legal", verbose_name="documento legal")
+    accepted_at = models.DateTimeField(default=timezone.now, editable=False, db_column="fecha_aceptacion", verbose_name="fecha de aceptación")
 
     def clean(self):
         super().clean()
-        if self.pk:
+        # Con llave compuesta, self.pk nunca es vacío: se revisa si la fila ya existe.
+        if not self._state.adding:
             previous = type(self).objects.get(pk=self.pk)
             if any(getattr(previous, field) != getattr(self, field) for field in ("user_id", "document_id", "accepted_at")):
                 raise ValidationError("Una aceptación registrada no se puede modificar.")
@@ -242,67 +295,69 @@ class UserLegalDocument(models.Model):
         return f"{self.user.email} — {self.document}"
 
     class Meta:
+        db_table = "UsuarioDocumentoLegal"
         verbose_name = "aceptación de documento legal"
         verbose_name_plural = "aceptaciones de documentos legales"
-        constraints = [models.UniqueConstraint(fields=["user", "document"], name="unique_user_legal_document")]
-
 
 
 class UserPrivilege(models.Model):
+    """UsuarioPrivilegio (agregar al diagrama). Llave compuesta (id_usuario, id_privilegio)."""
+
+    pk = models.CompositePrimaryKey("user_id", "privilege_id")
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="user_privileges",
+        db_column="id_usuario",
         verbose_name="usuario",
     )
     privilege = models.ForeignKey(
         Privilege,
         on_delete=models.CASCADE,
         related_name="user_privileges",
+        db_column="id_privilegio",
         verbose_name="privilegio",
     )
     is_enabled = models.BooleanField(
         default=True,
+        db_column="habilitado",
         verbose_name="habilitado para este usuario",
     )
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField(auto_now=True, db_column="fecha_actualizacion")
 
     def __str__(self):
         state = "Habilitado" if self.is_enabled else "Deshabilitado"
         return f"{self.user.email} - {self.privilege.code} ({state})"
 
     class Meta:
+        db_table = "UsuarioPrivilegio"
         verbose_name = "privilegio personalizado de usuario"
         verbose_name_plural = "privilegios personalizados de usuario"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["user", "privilege"],
-                name="unique_user_privilege",
-            )
-        ]
 
 
 class SolicitudRol(models.Model):
-    """BORRADOR local: un usuario pide un rol y el coordinador lo acepta (se le asigna al instante) o lo rechaza."""
+    """SolicitudRol (agregar al diagrama): un usuario pide un rol y el coordinador lo acepta o lo rechaza."""
 
     class Estado(models.TextChoices):
         PENDIENTE = "pendiente", "Pendiente"
         APROBADA = "aprobada", "Aprobada"
         RECHAZADA = "rechazada", "Rechazada"
 
-    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="solicitudes_rol", verbose_name="usuario")
-    rol = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="solicitudes", verbose_name="rol solicitado")
-    motivo = models.TextField(blank=True, max_length=500, verbose_name="motivo de la solicitud")
-    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.PENDIENTE, verbose_name="estado")
-    comentario_resolucion = models.TextField(blank=True, max_length=500, verbose_name="comentario de la resolución")
-    resuelta_por = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="solicitudes_rol_resueltas", verbose_name="resuelta por")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="fecha de solicitud")
-    resuelta_at = models.DateTimeField(null=True, blank=True, verbose_name="fecha de resolución")
+    id = models.BigAutoField(primary_key=True, db_column="id_solicitud")
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="solicitudes_rol", db_column="id_usuario", verbose_name="usuario")
+    rol = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="solicitudes", db_column="id_rol", verbose_name="rol solicitado")
+    motivo = models.TextField(blank=True, max_length=500, db_column="motivo_solicitud", verbose_name="motivo de la solicitud")
+    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.PENDIENTE, db_column="estatus_solicitud", verbose_name="estado")
+    comentario_resolucion = models.TextField(blank=True, max_length=500, db_column="comentario_resolucion", verbose_name="comentario de la resolución")
+    resuelta_por = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="solicitudes_rol_resueltas", db_column="id_usuario_resolvio", verbose_name="resuelta por")
+    created_at = models.DateTimeField(auto_now_add=True, db_column="fecha_solicitud", verbose_name="fecha de solicitud")
+    resuelta_at = models.DateTimeField(null=True, blank=True, db_column="fecha_resolucion", verbose_name="fecha de resolución")
 
     def __str__(self):
         return f"{self.usuario.email} → {self.rol.name} ({self.estado})"
 
     class Meta:
+        db_table = "SolicitudRol"
         verbose_name = "solicitud de rol"
         verbose_name_plural = "solicitudes de rol"
         ordering = ["-created_at"]

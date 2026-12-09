@@ -27,6 +27,6 @@ urlpatterns = [
     path("pagos/validacion/<int:pk>/", DictaminarPagoView.as_view(), name="dictaminar_pago"),
     path("pagos/validacion/<int:pk>/credencial/", ComprobanteAcademicoView.as_view(), name="pago_credencial"),
     path("constancias/autorizacion/", AutorizacionConstanciasView.as_view(), name="autorizacion_constancias"),
-    path("constancias/autorizacion/<int:pk>/", RevocarAutorizacionView.as_view(), name="revocar_autorizacion_constancia"),
+    path("constancias/autorizacion/<str:pk>/", RevocarAutorizacionView.as_view(), name="revocar_autorizacion_constancia"),
     path("constancias/mis-constancias/", MisConstanciasView.as_view(), name="mis_constancias"),
 ]

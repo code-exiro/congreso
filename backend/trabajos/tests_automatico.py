@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from catalogs.models import AcademicLevel, AcademicStatus, Area, Campus, Country, Institution, State
+from catalogs.models import AcademicLevel, AcademicStatus, Area, Campus, Country, DialingCode, Institution, State
 from congreso import ventanas as vt
 from congreso.models import Actividad, Congreso, CongresoActividad, CongresoFechaImportante, FechaImportante, LimiteTrabajo
 from users.models import Privilege, Profile, Role, RolePrivilege, UserRole
@@ -48,7 +48,7 @@ class FlujoAutomaticoTests(TestCase):
             academic_level=AcademicLevel.objects.get_or_create(degree="Maestría")[0],
             campus=Campus.objects.get_or_create(institution=Institution.objects.get_or_create(name="UNAM")[0], name="Campus de prueba")[0],
             academic_status=AcademicStatus.objects.get_or_create(code="terminado", defaults={"name": "Terminado"})[0], biography="Semblanza de prueba.",
-            dialing_code="+52", mobile_phone="5512345678",
+            lada=DialingCode.objects.filter(code="+52").first(), mobile_phone="5512345678",
         ))
         cls.evs = []
         for i in (1, 2, 3):

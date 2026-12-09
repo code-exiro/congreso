@@ -54,7 +54,7 @@ INSTALLED_APPS = [
     "congreso",
     "trabajos",
     "soporte",
-    "coning",
+    # "coning",  # retirada: duplicaba la BD y el frontend no la usa; sus tablas chocaban con los nombres del diagrama.
 ]
 
 MIDDLEWARE = [

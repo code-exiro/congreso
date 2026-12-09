@@ -13,7 +13,7 @@ urlpatterns = [
     path("api/", include("trabajos.urls")),
     path("api/catalogs/", include("catalogs.urls")),
     # La app `coning` (de otro integrante) trae su propia landing en /api/landing/, que chocaría con la nuestra: va con prefijo.
-    path("api/coning/", include("coning.urls")),
+    # path("api/coning/", include("coning.urls")),  # app retirada
 ]
 
 if settings.DEBUG:

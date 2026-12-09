@@ -10,6 +10,7 @@ from catalogs.models import Area
 from trabajos.models import Fase, Trabajo, UsuarioTrabajo
 from users.models import Privilege, Role, RolePrivilege, UserRole
 
+from .constancias import id_participacion
 from .models import Actividad, ConceptoCuota, Congreso, Cuota, Pago
 
 User = get_user_model()
@@ -165,7 +166,7 @@ class ConstanciasTests(PagosTests):
         self.assertEqual(r["constancias"][0]["estado"], "pendiente")
         self.c.force_authenticate(self.autoriza)
         fila = UsuarioTrabajo.objects.get(usuario=self.pon, trabajo=self.t)
-        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [fila.pk]}, format="json").status_code, 200)
+        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [id_participacion(fila)]}, format="json").status_code, 200)
         r = self.constancias()
         self.assertEqual(r["constancias"][0]["estado"], "liberada")
         self.assertEqual(r["constancias"][0]["titulo"], "Constancia de ponente")
@@ -181,10 +182,10 @@ class ConstanciasTests(PagosTests):
         fila = UsuarioTrabajo.objects.get(usuario=self.pon, trabajo=self.t)
         # sin privilegio: 403
         self.c.force_authenticate(self.pon)
-        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [fila.pk]}, format="json").status_code, 403)
+        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [id_participacion(fila)]}, format="json").status_code, 403)
         self.c.force_authenticate(self.autoriza)
         # sin pago validado no se puede autorizar
-        r = self.c.post("/api/constancias/autorizacion/", {"ids": [fila.pk]}, format="json")
+        r = self.c.post("/api/constancias/autorizacion/", {"ids": [id_participacion(fila)]}, format="json")
         self.assertEqual(r.status_code, 409)
         self.assertEqual(self.c.get("/api/constancias/autorizacion/?estado=sin_pago").json()["conteo"]["sin_pago"], 2)
         # con pago validado queda pendiente y luego autorizada
@@ -194,8 +195,8 @@ class ConstanciasTests(PagosTests):
         self.c.patch(f"/api/pagos/validacion/{pid}/", {"estado": "validado"}, format="json")
         self.c.force_authenticate(self.autoriza)
         self.assertEqual(self.c.get("/api/constancias/autorizacion/?estado=pendiente").json()["conteo"]["pendiente"], 1)
-        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [fila.pk]}, format="json").json()["autorizadas"], 1)
+        self.assertEqual(self.c.post("/api/constancias/autorizacion/", {"ids": [id_participacion(fila)]}, format="json").json()["autorizadas"], 1)
         self.assertEqual(self.c.get("/api/constancias/autorizacion/").json()["conteo"]["autorizada"], 1)
-        self.assertEqual(self.c.delete(f"/api/constancias/autorizacion/{fila.pk}/").status_code, 204)
+        self.assertEqual(self.c.delete(f"/api/constancias/autorizacion/{id_participacion(fila)}/").status_code, 204)
         self.c.force_authenticate(self.pon)
         self.assertEqual(self.c.get("/api/constancias/mis-constancias/").json()[0]["constancias"][0]["estado"], "pendiente")

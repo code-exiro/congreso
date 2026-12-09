@@ -115,7 +115,7 @@ def _filas_autorizacion(congreso_id=None, estado="", q=""):
         if estado and est != estado:
             continue
         salida.append({
-            "id": f.pk,
+            "id": id_participacion(f),
             "estado": est,
             "persona": nombre_completo(f.usuario) or f.usuario.email,
             "correo": f.usuario.email,
@@ -127,6 +127,23 @@ def _filas_autorizacion(congreso_id=None, estado="", q=""):
             "fecha_autorizacion": aut.fecha_autorizacion if aut else None,
         })
     return salida
+
+
+
+def id_participacion(f):
+    """UsuarioTrabajo tiene llave compuesta (id_usuario, id_trabajo): la API la expone como "<id_usuario>-<id_trabajo>"."""
+    return f"{f.usuario_id}-{f.trabajo_id}"
+
+
+def filtro_participaciones(ids):
+    """Convierte ["3-7", "4-7"] en un filtro Q sobre UsuarioTrabajo; ignora los que no tienen ese formato."""
+    from django.db.models import Q
+    filtro = Q(usuario_id__in=[])  # vacío: no coincide con nada
+    for valor in ids:
+        partes = str(valor).split("-")
+        if len(partes) == 2 and all(p.isdigit() for p in partes):
+            filtro |= Q(usuario_id=int(partes[0]), trabajo_id=int(partes[1]))
+    return filtro
 
 
 class AutorizacionConstanciasView(APIView):
@@ -150,7 +167,7 @@ class AutorizacionConstanciasView(APIView):
         if not isinstance(ids, list) or not ids:
             return Response({"detail": "Selecciona al menos una constancia."}, status=status.HTTP_400_BAD_REQUEST)
         autorizadas, omitidas = 0, []
-        for f in UsuarioTrabajo.objects.select_related("usuario", "trabajo__fase", "trabajo__actividad", "trabajo__congreso").filter(pk__in=ids):
+        for f in UsuarioTrabajo.objects.select_related("usuario", "trabajo__fase", "trabajo__actividad", "trabajo__congreso").filter(filtro_participaciones(ids)):
             t = f.trabajo
             if not trabajo_culminado(t):
                 omitidas.append(f"{f.usuario.email} ({t.clave}): el trabajo aún no termina sus procesos")
@@ -166,13 +183,13 @@ class AutorizacionConstanciasView(APIView):
 
 
 class RevocarAutorizacionView(APIView):
-    """DELETE /api/constancias/autorizacion/<id usuario-trabajo>/ — retira la autorización."""
+    """DELETE /api/constancias/autorizacion/<id_usuario>-<id_trabajo>/ — retira la autorización."""
 
     permission_classes = [TieneAlgunPrivilegio]
     privilegios_por_metodo = {"DELETE": PRIVILEGIO_AUTORIZAR}
 
     def delete(self, request, pk):
-        f = UsuarioTrabajo.objects.filter(pk=pk).first()
+        f = UsuarioTrabajo.objects.filter(filtro_participaciones([pk])).first()
         if not f:
             return Response({"detail": "No encontramos esa participación."}, status=status.HTTP_404_NOT_FOUND)
         AutorizacionConstancia.objects.filter(usuario_id=f.usuario_id, trabajo_id=f.trabajo_id).delete()

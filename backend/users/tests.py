@@ -543,62 +543,8 @@ class PrivilegeWorkflowTests(APITestCase):
         self.assertEqual(ProtectedView.as_view()(request).status_code, 403)
 
 
-class HistoricalMigrationTests(TransactionTestCase):
-    latest = ("users", "0005_backfill_profiles_default_role")
-    schema = ("users", "0004_email_profile_menu_legal")
-
-    def setUp(self):
-        executor = MigrationExecutor(connection)
-        previous = next(dependency for dependency in executor.loader.disk_migrations[self.schema].dependencies if dependency[0] == "users")
-        executor.migrate([previous])
-        self.old_apps = executor.loader.project_state([previous]).apps
-
-    def tearDown(self):
-        MigrationExecutor(connection).migrate([self.latest])
-        super().tearDown()
-
-    def test_user_password_and_old_consent_dates_survive_migration(self):
-        OldUser = self.old_apps.get_model("users", "User")
-        accepted_at = timezone.now() - timedelta(days=10)
-        user = OldUser.objects.create_user(
-            username="legacy", email="LEGACY@EXAMPLE.TEST", password=PASSWORD,
-            first_name="Persona", accepted_terms=True, accepted_privacy_notice=True,
-            terms_accepted_at=accepted_at, privacy_notice_accepted_at=accepted_at,
-        )
-        original_password = user.password
-        MigrationExecutor(connection).migrate([self.latest])
-        # Modelo histórico al estado 0005: el modelo actual ya tiene columnas de migraciones posteriores.
-        HistUser = MigrationExecutor(connection).loader.project_state([self.latest]).apps.get_model("users", "User")
-        migrated = HistUser.objects.get(pk=user.pk)
-        self.assertEqual(migrated.email, "legacy@example.test")
-        self.assertEqual(migrated.password, original_password)
-        from django.contrib.auth.hashers import check_password
-        self.assertTrue(check_password(PASSWORD, migrated.password))
-        self.assertTrue(migrated.accepted_terms)
-        self.assertEqual(migrated.terms_accepted_at, accepted_at)
-        self.assertFalse(migrated.profile.is_complete)
-        self.assertFalse(migrated.legal_acceptances.exists())  # No inventar una versión histórica.
-
-    def test_case_collision_aborts_before_any_email_is_changed(self):
-        OldUser = self.old_apps.get_model("users", "User")
-        first = OldUser.objects.create_user(username="uno", email="CASE@EXAMPLE.TEST", password=PASSWORD)
-        original_email = first.email
-        duplicate = OldUser.objects.create_user(username="dos", email="case@example.test", password=PASSWORD)
-        try:
-            with self.assertRaisesRegex(RuntimeError, "mismo correo"):
-                MigrationExecutor(connection).migrate([self.latest])
-            self.assertEqual(OldUser.objects.get(pk=first.pk).email, original_email)
-        finally:
-            OldUser.objects.filter(pk=duplicate.pk).delete()
-
-    def test_missing_email_aborts_migration(self):
-        OldUser = self.old_apps.get_model("users", "User")
-        user = OldUser.objects.create_user(username="sin-correo", email="", password=PASSWORD)
-        try:
-            with self.assertRaisesRegex(RuntimeError, "no tiene correo"):
-                MigrationExecutor(connection).migrate([self.latest])
-        finally:
-            OldUser.objects.filter(pk=user.pk).delete()
+# HistoricalMigrationTests se quitó: probaba las migraciones de datos 0004/0005 de users, que ya no existen
+# porque las migraciones se rehicieron desde cero con los nombres del diagrama.
 
 
 class LegalAdministrationNewTests(APITestCase):

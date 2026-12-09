@@ -1,0 +1,588 @@
+{
+ "_fuente": "Doc 'BD CONING: tablas y campos que necesita el sistema actual' (https://claude.ai/artifact/HkhdnoKjvu8vUX8FQj9ScL), versión del 2026-12-08. Llave compuesta en tablas puente (decisión del 2026-12-08).",
+ "tablas": {
+  "Usuario": {
+   "columnas": [
+    "id_usuario",
+    "nombre_usuario",
+    "apellido_paterno",
+    "apellido_materno",
+    "correo",
+    "contrasenia",
+    "aviso_privacidad",
+    "fecha_registro",
+    "terminos_condiciones",
+    "fecha_terminos",
+    "fecha_aviso_privacidad",
+    "mayor_edad",
+    "fecha_mayor_edad",
+    "ultimo_acceso",
+    "activo",
+    "es_staff",
+    "es_superusuario"
+   ],
+   "llave_primaria": [
+    "id_usuario"
+   ]
+  },
+  "Perfil": {
+   "columnas": [
+    "id_perfil",
+    "id_usuario",
+    "id_estado",
+    "id_institucion",
+    "id_nivel",
+    "id_lada",
+    "foto_perfil",
+    "telefono_movil",
+    "telefono_fijo",
+    "semblanza",
+    "fecha_perfil",
+    "id_campus",
+    "id_estatus",
+    "fecha_actualizacion",
+    "perfil_completo"
+   ],
+   "llave_primaria": [
+    "id_perfil"
+   ]
+  },
+  "Rol": {
+   "columnas": [
+    "id_rol",
+    "nombre_rol",
+    "descripcion_rol",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_rol"
+   ]
+  },
+  "Privilegio": {
+   "columnas": [
+    "id_privilegio",
+    "nombre_privilegio",
+    "descripcion_privilegio",
+    "clave_privilegio"
+   ],
+   "llave_primaria": [
+    "id_privilegio"
+   ]
+  },
+  "UsuarioRol": {
+   "columnas": [
+    "id_usuario",
+    "id_rol",
+    "fecha_asignacion"
+   ],
+   "llave_primaria": [
+    "id_usuario",
+    "id_rol"
+   ]
+  },
+  "RolPrivilegio": {
+   "columnas": [
+    "id_rol",
+    "id_privilegio"
+   ],
+   "llave_primaria": [
+    "id_rol",
+    "id_privilegio"
+   ]
+  },
+  "UsuarioArea": {
+   "columnas": [
+    "id_usuario",
+    "id_area",
+    "fecha_registro"
+   ],
+   "llave_primaria": [
+    "id_usuario",
+    "id_area"
+   ]
+  },
+  "Menu": {
+   "columnas": [
+    "id_menu",
+    "nombre_menu",
+    "ruta_menu",
+    "icono_menu",
+    "orden_menu",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_menu"
+   ]
+  },
+  "MenuPrivilegio": {
+   "columnas": [
+    "id_menu",
+    "id_privilegio"
+   ],
+   "llave_primaria": [
+    "id_menu",
+    "id_privilegio"
+   ]
+  },
+  "DocumentoLegal": {
+   "columnas": [
+    "id_documento_legal",
+    "tipo_documento_legal",
+    "version_documento_legal",
+    "nombre_documento_legal",
+    "archivo_documento_legal",
+    "fecha_publicacion",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_documento_legal"
+   ]
+  },
+  "UsuarioDocumentoLegal": {
+   "columnas": [
+    "id_usuario",
+    "id_documento_legal",
+    "fecha_aceptacion"
+   ],
+   "llave_primaria": [
+    "id_usuario",
+    "id_documento_legal"
+   ]
+  },
+  "UsuarioPrivilegio": {
+   "columnas": [
+    "id_usuario",
+    "id_privilegio",
+    "habilitado",
+    "fecha_actualizacion"
+   ],
+   "llave_primaria": [
+    "id_usuario",
+    "id_privilegio"
+   ]
+  },
+  "SolicitudRol": {
+   "columnas": [
+    "id_solicitud",
+    "id_usuario",
+    "id_rol",
+    "motivo_solicitud",
+    "estatus_solicitud",
+    "comentario_resolucion",
+    "id_usuario_resolvio",
+    "fecha_solicitud",
+    "fecha_resolucion"
+   ],
+   "llave_primaria": [
+    "id_solicitud"
+   ]
+  },
+  "Pais": {
+   "columnas": [
+    "id_pais",
+    "nombre_pais"
+   ],
+   "llave_primaria": [
+    "id_pais"
+   ]
+  },
+  "Estado": {
+   "columnas": [
+    "id_estado",
+    "id_pais",
+    "nombre_estado"
+   ],
+   "llave_primaria": [
+    "id_estado"
+   ]
+  },
+  "Institucion": {
+   "columnas": [
+    "id_institucion",
+    "nombre_institucion",
+    "acronimo_institucion"
+   ],
+   "llave_primaria": [
+    "id_institucion"
+   ]
+  },
+  "Campus": {
+   "columnas": [
+    "id_campus",
+    "id_institucion",
+    "nombre_campus",
+    "acronimo_campus"
+   ],
+   "llave_primaria": [
+    "id_campus"
+   ]
+  },
+  "NivelAcademico": {
+   "columnas": [
+    "id_nivel",
+    "grado_nivel",
+    "descripcion_nivel"
+   ],
+   "llave_primaria": [
+    "id_nivel"
+   ]
+  },
+  "EstatusAcademico": {
+   "columnas": [
+    "id_estatus",
+    "nombre_estatus",
+    "clave_estatus"
+   ],
+   "llave_primaria": [
+    "id_estatus"
+   ]
+  },
+  "Area": {
+   "columnas": [
+    "id_area",
+    "clave_area",
+    "nombre_area"
+   ],
+   "llave_primaria": [
+    "id_area"
+   ]
+  },
+  "Lada": {
+   "columnas": [
+    "id_lada",
+    "digitos_lada",
+    "lugar_lada",
+    "id_pais"
+   ],
+   "llave_primaria": [
+    "id_lada"
+   ]
+  },
+  "Congreso": {
+   "columnas": [
+    "id_congreso",
+    "nombre_congreso",
+    "edicion_congreso",
+    "modalidad_congreso",
+    "correo_congreso",
+    "contrasenia_aplicacion",
+    "convocatoria",
+    "aviso_privacidad",
+    "plantilla_extenso",
+    "plantilla_constancia",
+    "plantilla_fondo_videoponencia",
+    "plantilla_presentacion",
+    "plantilla_autores",
+    "ubicacion_sede",
+    "contacto_correo",
+    "contacto_telefono",
+    "url_revista",
+    "issn",
+    "qr_congreso",
+    "terminos_condiciones",
+    "max_trabajos_evaluador",
+    "limite_trabajos"
+   ],
+   "llave_primaria": [
+    "id_congreso"
+   ]
+  },
+  "Pagina": {
+   "columnas": [
+    "id_pagina",
+    "id_congreso",
+    "color_banner",
+    "cartel",
+    "banner",
+    "logo_congreso",
+    "logo_departamento",
+    "imagen_login",
+    "imagen_contrasenia",
+    "imagen_crear_cuenta",
+    "programa",
+    "contenido"
+   ],
+   "llave_primaria": [
+    "id_pagina"
+   ]
+  },
+  "TipoPatrocinador": {
+   "columnas": [
+    "id_tipopa",
+    "nombre_tipopa"
+   ],
+   "llave_primaria": [
+    "id_tipopa"
+   ]
+  },
+  "Patrocinador": {
+   "columnas": [
+    "id_patrocinador",
+    "id_tipopa",
+    "nombre_patrocinador",
+    "logo_patrocinador",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_patrocinador"
+   ]
+  },
+  "CongresoPatrocinador": {
+   "columnas": [
+    "id_congreso",
+    "id_patrocinador"
+   ],
+   "llave_primaria": [
+    "id_congreso",
+    "id_patrocinador"
+   ]
+  },
+  "FechaImportante": {
+   "columnas": [
+    "id_fecha",
+    "nombre_fecha",
+    "descripcion_fecha"
+   ],
+   "llave_primaria": [
+    "id_fecha"
+   ]
+  },
+  "CongresoFechas": {
+   "columnas": [
+    "id_congreso",
+    "id_fecha",
+    "fecha_inicio",
+    "fecha_fin"
+   ],
+   "llave_primaria": [
+    "id_congreso",
+    "id_fecha"
+   ]
+  },
+  "Actividad": {
+   "columnas": [
+    "id_actividad",
+    "nombre_actividad",
+    "num_evaluadores",
+    "trabajos_por_ponente"
+   ],
+   "llave_primaria": [
+    "id_actividad"
+   ]
+  },
+  "CongresoActividad": {
+   "columnas": [
+    "id_congreso",
+    "id_actividad",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_congreso",
+    "id_actividad"
+   ]
+  },
+  "LimiteTrabajo": {
+   "columnas": [
+    "id_limite",
+    "id_actividad",
+    "limite"
+   ],
+   "llave_primaria": [
+    "id_limite"
+   ]
+  },
+  "LimiteUsuario": {
+   "columnas": [
+    "id_limite_usuario",
+    "id_usuario",
+    "id_limite",
+    "limite_personalizado"
+   ],
+   "llave_primaria": [
+    "id_limite_usuario"
+   ]
+  },
+  "LimiteEvaluador": {
+   "columnas": [
+    "id_limite_evaluador",
+    "id_usuario",
+    "id_congreso",
+    "limite_personalizado"
+   ],
+   "llave_primaria": [
+    "id_limite_evaluador"
+   ]
+  },
+  "ConceptoCuota": {
+   "columnas": [
+    "id_concepto",
+    "nombre_concepto"
+   ],
+   "llave_primaria": [
+    "id_concepto"
+   ]
+  },
+  "Cuota": {
+   "columnas": [
+    "id_cuota",
+    "id_congreso",
+    "id_concepto",
+    "monto_cuota"
+   ],
+   "llave_primaria": [
+    "id_cuota"
+   ]
+  },
+  "Pago": {
+   "columnas": [
+    "id_pago",
+    "id_cuota",
+    "id_usuario",
+    "referencia_pago",
+    "comprobante_academico",
+    "validado",
+    "comprobante_pago",
+    "estatus_pago",
+    "comentario_pago",
+    "fecha_envio",
+    "id_usuario_reviso"
+   ],
+   "llave_primaria": [
+    "id_pago"
+   ]
+  },
+  "AutorizacionConstancia": {
+   "columnas": [
+    "id_autorizacion",
+    "id_usuario",
+    "id_trabajo",
+    "id_usuario_autorizo",
+    "fecha_autorizacion"
+   ],
+   "llave_primaria": [
+    "id_autorizacion"
+   ]
+  },
+  "Fase": {
+   "columnas": [
+    "id_fase",
+    "id_actividad",
+    "nombre_fase",
+    "descripcion_fase",
+    "secuencia",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_fase"
+   ]
+  },
+  "Pregunta": {
+   "columnas": [
+    "id_pregunta",
+    "id_fase",
+    "pregunta",
+    "activo"
+   ],
+   "llave_primaria": [
+    "id_pregunta"
+   ]
+  },
+  "Documento": {
+   "columnas": [
+    "id_documento",
+    "nombre_documento",
+    "descripcion_documento",
+    "tipo_documento"
+   ],
+   "llave_primaria": [
+    "id_documento"
+   ]
+  },
+  "Trabajo": {
+   "columnas": [
+    "id_trabajo",
+    "id_congreso",
+    "id_actividad",
+    "id_area",
+    "id_fase",
+    "clave_trabajo",
+    "titulo_trabajo",
+    "resumen_trabajo",
+    "palabras_clave",
+    "expuso_trabajo",
+    "fecha_registro",
+    "observaciones_trabajo"
+   ],
+   "llave_primaria": [
+    "id_trabajo"
+   ]
+  },
+  "TrabajoDocumento": {
+   "columnas": [
+    "id_trabajo",
+    "id_documento",
+    "contenido"
+   ],
+   "llave_primaria": [
+    "id_trabajo",
+    "id_documento"
+   ]
+  },
+  "UsuarioTrabajo": {
+   "columnas": [
+    "id_usuario",
+    "id_trabajo",
+    "autoria",
+    "orden_autor"
+   ],
+   "llave_primaria": [
+    "id_usuario",
+    "id_trabajo"
+   ]
+  },
+  "Evaluador": {
+   "columnas": [
+    "id_evaluador",
+    "id_trabajo",
+    "id_usuario",
+    "fecha_asignacion",
+    "numero_evaluador",
+    "dictamen",
+    "etapa_evaluacion",
+    "ronda_evaluacion",
+    "comentario_evaluador",
+    "fecha_limite",
+    "fecha_envio"
+   ],
+   "llave_primaria": [
+    "id_evaluador"
+   ]
+  },
+  "TrabajoPregunta": {
+   "columnas": [
+    "id_trabajopregunta",
+    "id_trabajo",
+    "id_pregunta",
+    "id_evaluador",
+    "fecha",
+    "respuesta",
+    "observacion"
+   ],
+   "llave_primaria": [
+    "id_trabajopregunta"
+   ]
+  }
+ },
+ "en_diagrama_sin_uso_hoy": [
+  "Asistencia",
+  "Horario",
+  "Edificio",
+  "Aula",
+  "CampusCongreso",
+  "Comite",
+  "UsuarioComite",
+  "CategoriaTicket",
+  "Ticket",
+  "TicketUsuario"
+ ]
+}

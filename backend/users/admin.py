@@ -20,7 +20,7 @@ class CustomUserAdmin(UserAdmin):
         (None, {"fields": ("email", "password")}),
         ("Información personal", {"fields": ("first_name", "last_name", "maternal_last_name")}),
         ("Permisos de Django", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
-        ("Fechas", {"fields": ("last_login", "date_joined", "created_at")}),
+        ("Fechas", {"fields": ("last_login", "created_at")}),
         ("Aceptaciones anteriores al versionado (histórico)", {
             "classes": ("collapse",),
             "fields": ("accepted_terms", "accepted_privacy_notice", "terms_accepted_at", "privacy_notice_accepted_at"),
@@ -30,7 +30,7 @@ class CustomUserAdmin(UserAdmin):
         "email", "first_name", "last_name", "maternal_last_name", "password1", "password2",
     )}),)
     readonly_fields = (
-        "last_login", "date_joined", "created_at", "accepted_terms",
+        "last_login", "created_at", "accepted_terms",
         "accepted_privacy_notice", "terms_accepted_at", "privacy_notice_accepted_at",
     )
 
@@ -49,13 +49,6 @@ class ProfileAdmin(admin.ModelAdmin):
     readonly_fields = ("is_complete", "created_at", "updated_at")
 
 
-@admin.register(UserArea)
-class UserAreaAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "area", "created_at")
-    search_fields = ("user__email", "area__name")
-    list_filter = ("area",)
-
-
 @admin.register(Role)
 class RoleAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "is_active")
@@ -68,33 +61,12 @@ class PrivilegeAdmin(admin.ModelAdmin):
     search_fields = ("code", "name")
 
 
-@admin.register(UserRole)
-class UserRoleAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "role", "assigned_at")
-    list_filter = ("role",)
-    search_fields = ("user__email", "role__name")
-
-
-@admin.register(RolePrivilege)
-class RolePrivilegeAdmin(admin.ModelAdmin):
-    list_display = ("id", "role", "privilege")
-    list_filter = ("role",)
-    search_fields = ("role__name", "privilege__name", "privilege__code")
-
-
 @admin.register(Menu)
 class MenuAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "route", "order", "is_active")
     list_filter = ("is_active",)
     search_fields = ("name", "route")
     ordering = ("order", "id")
-
-
-@admin.register(MenuPrivilege)
-class MenuPrivilegeAdmin(admin.ModelAdmin):
-    list_display = ("id", "menu", "privilege")
-    list_filter = ("menu",)
-    search_fields = ("menu__name", "privilege__code")
 
 
 @admin.register(LegalDocument)
@@ -109,15 +81,5 @@ class LegalDocumentAdmin(admin.ModelAdmin):
         return ()
 
 
-@admin.register(UserLegalDocument)
-class UserLegalDocumentAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "document", "accepted_at")
-    list_filter = ("document__type",)
-    search_fields = ("user__email", "document__name", "document__version")
-    readonly_fields = ("user", "document", "accepted_at")
-
-    def has_add_permission(self, request):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
+# UserArea, UserRole, RolePrivilege, MenuPrivilege y UserLegalDocument no se registran:
+# tienen llave primaria compuesta y el admin de Django no las soporta.

@@ -1,0 +1,982 @@
+[
+{
+ "model": "users.role",
+ "pk": 1,
+ "fields": {
+  "name": "ponente",
+  "description": "todo académico que desee participar en el congreso con algún trabajo",
+  "is_active": true
+ }
+},
+{
+ "model": "users.role",
+ "pk": 2,
+ "fields": {
+  "name": "evaluador",
+  "description": "docentes que brindan su apoyo para realizar observaciones a los trabajos que se les asignen",
+  "is_active": true
+ }
+},
+{
+ "model": "users.role",
+ "pk": 3,
+ "fields": {
+  "name": "administrador",
+  "description": "es el encargado de administrar el contenido y los registros de la página del congreso",
+  "is_active": true
+ }
+},
+{
+ "model": "users.role",
+ "pk": 4,
+ "fields": {
+  "name": "coordinador",
+  "description": "es el fundador y coordinador del evento en general",
+  "is_active": true
+ }
+},
+{
+ "model": "users.role",
+ "pk": 5,
+ "fields": {
+  "name": "admin pagos",
+  "description": "es el encargado de validar los registros de los pagos correspondientes a los trabajos inscritos",
+  "is_active": true
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 1,
+ "fields": {
+  "code": "documentos_legales.ver",
+  "name": "ver_documentos_legales",
+  "description": "consultar todas las versiones de documentos legales registrados en la plataforma"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 2,
+ "fields": {
+  "code": "documentos_legales.crear",
+  "name": "crear_documentos_legales",
+  "description": "capturar nuevas versiones de documentos legales en borrador sin publicarlas"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 3,
+ "fields": {
+  "code": "documentos_legales.editar",
+  "name": "editar_documentos_legales",
+  "description": "modificar borradores de documentos legales que aún no tienen aceptaciones"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 4,
+ "fields": {
+  "code": "documentos_legales.publicar",
+  "name": "publicar_documentos_legales",
+  "description": "activar y publicar una versión vigente de documento legal"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 5,
+ "fields": {
+  "code": "documentos_legales.desactivar",
+  "name": "desactivar_documentos_legales",
+  "description": "retirar una versión de documento legal sin eliminar su historial"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 6,
+ "fields": {
+  "code": "inicio_sesion",
+  "name": "inicio_sesion",
+  "description": "permite el acceso del usuario al módulo de login, permitiéndole registrarse, crear un perfil e iniciar sesión con su correo y contraseña"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 7,
+ "fields": {
+  "code": "modificar_perfil",
+  "name": "modificar_perfil",
+  "description": "permite el acceso del usuario al módulo de perfil, siendo capaz de modificar sus datos personales, actualizar su información, subir archivos curriculares, etc"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 8,
+ "fields": {
+  "code": "subir_trabajo",
+  "name": "subir_trabajo",
+  "description": "permite el acceso del usuario al módulo de trabajos, siendo capaz en dicha estancia de realizar el registro de un trabajo y subir los diversos archivos correspondientes al trabajo"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 9,
+ "fields": {
+  "code": "ver_sus_trabajos",
+  "name": "ver_sus_trabajos",
+  "description": "permite al usuario ver el listado de trabajos que haya registrado en el congreso actual"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 10,
+ "fields": {
+  "code": "ver_su_historial",
+  "name": "ver_su_historial",
+  "description": "permite el acceso del usuario al módulo de historial de trabajos, siendo capaz de visualizar el listado de trabajos en los que participó como autor o coautor en congresos previos"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 11,
+ "fields": {
+  "code": "solicitud_pago",
+  "name": "solicitud_pago",
+  "description": "permite el acceso del usuario al módulo de pagos, siendo capaz de realizar una solicitud para la expedición de una orden de pago por concepto de máximo 2 trabajos, así como de subir el comprobante cuando el pago ya haya sido realizado"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 12,
+ "fields": {
+  "code": "evaluar_trabajo",
+  "name": "evaluar_trabajo",
+  "description": "permite el acceso del usuario al módulo de evaluación, volviéndolo susceptible a poderle asignar trabajos para su evaluación y siendo capaz de visualizar el listado de asignaciones activas así como de realizar revisiones/observaciones a dichos trabajos asignados"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 13,
+ "fields": {
+  "code": "ver_sus_evaluaciones",
+  "name": "ver_sus_evaluaciones",
+  "description": "permite el acceso del usuario al módulo de historial de evaluaciones, siendo capaz de ver el listado de evaluaciones realizadas de congresos previos o en su defecto que se le hayan asignado"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 14,
+ "fields": {
+  "code": "ver_sus_constancias",
+  "name": "ver_sus_constancias",
+  "description": "permite el acceso del usuario al módulo de constancias, siendo capaz de visualizar el listado de constancias tanto del congreso actual como de congresos previos"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 15,
+ "fields": {
+  "code": "admin_pagos",
+  "name": "admin_pagos",
+  "description": "permite el acceso del usuario al módulo de administración de pagos, siendo capaz de poder visualizar el listado de pagos registrados, el estatus, sus respectivos baucher adjuntos y el/los trabajo(s) que le corresponden, además de poder validar que el pago sea correcto para poder habilitar la descarga de constancias"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 16,
+ "fields": {
+  "code": "evaluar_general",
+  "name": "evaluar_general",
+  "description": "permite el acceso del usuario al módulo de evaluaciones generales, siendo capaz de visualizar el listado de resúmenes, videos, presentaciones y artículos a publicar en la revista, para poder evaluarlos o autorizar su publicación o presentación final"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 17,
+ "fields": {
+  "code": "asignar_evaluador",
+  "name": "asignar_evaluador",
+  "description": "permite el acceso del usuario al módulo de asignaciones, siendo capaz de poder seleccionar un trabajo activo y asignarlo al evaluador de su preferencia, siempre que el evaluador no haya superado su límite"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 18,
+ "fields": {
+  "code": "modificar_privilegios",
+  "name": "modificar_privilegios",
+  "description": "permite el acceso del usuario al módulo de administración de privilegios, siendo capaz de asignar o remover los privilegios de su elección a un usuario seleccionado así como de asignarles roles a los usuarios registrados"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 19,
+ "fields": {
+  "code": "ver_reportes",
+  "name": "ver_reportes",
+  "description": "permite el acceso del usuario al módulo de reportes, siendo capaz de poder visualizar el historial de reportes generados por la plataforma así como descargarlos de forma local"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 20,
+ "fields": {
+  "code": "crear_congreso",
+  "name": "crear_congreso",
+  "description": "permite el acceso del usuario al módulo de congreso, haciéndolo capaz de dictaminar el comienzo o finalización de un nuevo congreso y asignarle los atributos con los que contará"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 21,
+ "fields": {
+  "code": "modificar_fechas",
+  "name": "modificar_fechas",
+  "description": "permite el acceso del usuario al módulo de fechas, siendo capaz de modificar las fechas de inicio y fin de las diferentes actividades del congreso"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 22,
+ "fields": {
+  "code": "diseño_pagina",
+  "name": "diseño_pagina",
+  "description": "permite el acceso del usuario al módulo de personalización de la página, siendo capaz de modificar el aspecto y los contenidos que se visualizan en la plataforma del congreso"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 33,
+ "fields": {
+  "code": "autorizar_constancias",
+  "name": "autorizar_constancias",
+  "description": "permite autorizar, después de validar el pago y la culminación del trabajo, la liberación de las constancias de cada participante, y retirar esa autorización"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 34,
+ "fields": {
+  "code": "solicitar_rol",
+  "name": "solicitar_rol",
+  "description": "permite pedir al coordinador un rol adicional y ver el historial de esas solicitudes"
+ }
+},
+{
+ "model": "users.privilege",
+ "pk": 35,
+ "fields": {
+  "code": "gestionar_solicitudes_rol",
+  "name": "gestionar_solicitudes_rol",
+  "description": "permite aceptar (asignando el rol al instante) o rechazar las solicitudes de rol de los usuarios"
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 1,
+ "fields": {
+  "role": 1,
+  "privilege": 6
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 2,
+ "fields": {
+  "role": 1,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 3,
+ "fields": {
+  "role": 1,
+  "privilege": 8
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 4,
+ "fields": {
+  "role": 1,
+  "privilege": 9
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 5,
+ "fields": {
+  "role": 1,
+  "privilege": 10
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 6,
+ "fields": {
+  "role": 1,
+  "privilege": 11
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 7,
+ "fields": {
+  "role": 1,
+  "privilege": 14
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 8,
+ "fields": {
+  "role": 2,
+  "privilege": 6
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 9,
+ "fields": {
+  "role": 2,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 10,
+ "fields": {
+  "role": 2,
+  "privilege": 12
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 11,
+ "fields": {
+  "role": 2,
+  "privilege": 13
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 12,
+ "fields": {
+  "role": 2,
+  "privilege": 14
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 13,
+ "fields": {
+  "role": 3,
+  "privilege": 6
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 14,
+ "fields": {
+  "role": 3,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 15,
+ "fields": {
+  "role": 3,
+  "privilege": 18
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 16,
+ "fields": {
+  "role": 3,
+  "privilege": 22
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 17,
+ "fields": {
+  "role": 3,
+  "privilege": 19
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 18,
+ "fields": {
+  "role": 3,
+  "privilege": 20
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 19,
+ "fields": {
+  "role": 3,
+  "privilege": 21
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 20,
+ "fields": {
+  "role": 3,
+  "privilege": 1
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 21,
+ "fields": {
+  "role": 3,
+  "privilege": 2
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 22,
+ "fields": {
+  "role": 3,
+  "privilege": 3
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 23,
+ "fields": {
+  "role": 3,
+  "privilege": 4
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 24,
+ "fields": {
+  "role": 3,
+  "privilege": 5
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 25,
+ "fields": {
+  "role": 4,
+  "privilege": 6
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 26,
+ "fields": {
+  "role": 4,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 27,
+ "fields": {
+  "role": 4,
+  "privilege": 16
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 28,
+ "fields": {
+  "role": 4,
+  "privilege": 17
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 29,
+ "fields": {
+  "role": 4,
+  "privilege": 19
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 30,
+ "fields": {
+  "role": 4,
+  "privilege": 20
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 31,
+ "fields": {
+  "role": 4,
+  "privilege": 21
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 32,
+ "fields": {
+  "role": 5,
+  "privilege": 6
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 33,
+ "fields": {
+  "role": 5,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 34,
+ "fields": {
+  "role": 5,
+  "privilege": 15
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 50,
+ "fields": {
+  "role": 4,
+  "privilege": 33
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 51,
+ "fields": {
+  "role": 1,
+  "privilege": 34
+ }
+},
+{
+ "model": "users.roleprivilege",
+ "pk": 52,
+ "fields": {
+  "role": 4,
+  "privilege": 35
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 1,
+ "fields": {
+  "name": "Roles y privilegios",
+  "route": "/configuraciones/roles-privilegios",
+  "icon": "shield",
+  "order": 40,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 2,
+ "fields": {
+  "name": "Documentos Legales",
+  "route": "/configuraciones/documentos-legales",
+  "icon": "gavel",
+  "order": 42,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 3,
+ "fields": {
+  "name": "Mi Perfil",
+  "route": "/perfil",
+  "icon": "person",
+  "order": 2,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 4,
+ "fields": {
+  "name": "Mis Solicitudes y Trabajos",
+  "route": "/trabajos/mis-solicitudes",
+  "icon": "description",
+  "order": 10,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 5,
+ "fields": {
+  "name": "Listado de Solicitudes",
+  "route": "/trabajos/solicitudes",
+  "icon": "list_alt",
+  "order": 11,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 6,
+ "fields": {
+  "name": "Trabajos Activos",
+  "route": "/trabajos/activos",
+  "icon": "task_alt",
+  "order": 12,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 7,
+ "fields": {
+  "name": "Mis Evaluaciones Asignadas",
+  "route": "/evaluaciones/asignadas",
+  "icon": "rate_review",
+  "order": 20,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 8,
+ "fields": {
+  "name": "Registro de Asistencia",
+  "route": "/eventos/asistencia",
+  "icon": "how_to_reg",
+  "order": 30,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 9,
+ "fields": {
+  "name": "Mis Constancias",
+  "route": "/eventos/constancias",
+  "icon": "workspace_premium",
+  "order": 31,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 10,
+ "fields": {
+  "name": "Roles y Usuarios",
+  "route": "/configuraciones/roles-usuarios",
+  "icon": "manage_accounts",
+  "order": 40,
+  "is_active": false
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 11,
+ "fields": {
+  "name": "Límite de Evaluaciones",
+  "route": "/configuraciones/limite-evaluaciones",
+  "icon": "tune",
+  "order": 41,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 13,
+ "fields": {
+  "name": "Mis Pagos",
+  "route": "/pagos/mis-pagos",
+  "icon": "payments",
+  "order": 32,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 14,
+ "fields": {
+  "name": "Validación de Pagos",
+  "route": "/pagos/validacion",
+  "icon": "fact_check",
+  "order": 33,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 15,
+ "fields": {
+  "name": "Autorización de Constancias",
+  "route": "/eventos/autorizacion-constancias",
+  "icon": "verified",
+  "order": 34,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 16,
+ "fields": {
+  "name": "Solicitud de Rol",
+  "route": "/configuraciones/solicitud-rol",
+  "icon": "badge",
+  "order": 44,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 17,
+ "fields": {
+  "name": "Solicitudes de Roles",
+  "route": "/configuraciones/solicitudes-roles",
+  "icon": "rule",
+  "order": 45,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 18,
+ "fields": {
+  "name": "Crear Congreso",
+  "route": "/configuraciones/crear-congreso",
+  "icon": "add_circle",
+  "order": 46,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menu",
+ "pk": 19,
+ "fields": {
+  "name": "Fechas Importantes",
+  "route": "/configuraciones/fechas-importantes",
+  "icon": "event",
+  "order": 47,
+  "is_active": true
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 1,
+ "fields": {
+  "menu": 1,
+  "privilege": 18
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 2,
+ "fields": {
+  "menu": 2,
+  "privilege": 1
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 13,
+ "fields": {
+  "menu": 3,
+  "privilege": 7
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 14,
+ "fields": {
+  "menu": 4,
+  "privilege": 11
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 15,
+ "fields": {
+  "menu": 4,
+  "privilege": 8
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 16,
+ "fields": {
+  "menu": 4,
+  "privilege": 10
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 17,
+ "fields": {
+  "menu": 4,
+  "privilege": 9
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 18,
+ "fields": {
+  "menu": 5,
+  "privilege": 17
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 19,
+ "fields": {
+  "menu": 5,
+  "privilege": 16
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 20,
+ "fields": {
+  "menu": 6,
+  "privilege": 17
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 21,
+ "fields": {
+  "menu": 6,
+  "privilege": 16
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 22,
+ "fields": {
+  "menu": 7,
+  "privilege": 12
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 23,
+ "fields": {
+  "menu": 7,
+  "privilege": 13
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 24,
+ "fields": {
+  "menu": 8,
+  "privilege": 8
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 25,
+ "fields": {
+  "menu": 8,
+  "privilege": 10
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 26,
+ "fields": {
+  "menu": 8,
+  "privilege": 9
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 27,
+ "fields": {
+  "menu": 9,
+  "privilege": 14
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 28,
+ "fields": {
+  "menu": 11,
+  "privilege": 17
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 29,
+ "fields": {
+  "menu": 11,
+  "privilege": 20
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 30,
+ "fields": {
+  "menu": 11,
+  "privilege": 21
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 34,
+ "fields": {
+  "menu": 13,
+  "privilege": 11
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 35,
+ "fields": {
+  "menu": 14,
+  "privilege": 15
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 36,
+ "fields": {
+  "menu": 15,
+  "privilege": 33
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 37,
+ "fields": {
+  "menu": 16,
+  "privilege": 34
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 38,
+ "fields": {
+  "menu": 17,
+  "privilege": 35
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 39,
+ "fields": {
+  "menu": 18,
+  "privilege": 20
+ }
+},
+{
+ "model": "users.menuprivilege",
+ "pk": 40,
+ "fields": {
+  "menu": 19,
+  "privilege": 21
+ }
+}
+]

@@ -8,7 +8,7 @@ from django.utils import timezone
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from catalogs.models import Area
+from catalogs.models import Area, DialingCode
 from .models import LegalDocument, Menu, Privilege, Profile, Role, RolePrivilege, UserArea, UserLegalDocument, UserPrivilege, UserRole
 from .services import (
     effective_profile_status,
@@ -41,7 +41,25 @@ def count_biography_words(text):
     return real_words + space_penalties
 
 
+
+class LadaField(serializers.Field):
+    """La API sigue usando los dígitos de la lada ("+52"); en la BD se guarda la llave foránea id_lada."""
+
+    def to_representation(self, value):
+        return value.code if value else ""
+
+    def to_internal_value(self, data):
+        codigo = (data or "").strip() if isinstance(data, str) else data
+        if not codigo:
+            return None
+        lada = DialingCode.objects.filter(code=codigo).order_by("pk").first()
+        if lada is None:
+            raise serializers.ValidationError("La lada no está en el catálogo.")
+        return lada
+
+
 class ProfileSerializer(serializers.ModelSerializer):
+    dialing_code = LadaField(source="lada", required=False, allow_null=True)
     country = serializers.IntegerField(source="state.country_id", read_only=True, default=None)
     is_complete = serializers.SerializerMethodField()
     basic_profile_complete = serializers.SerializerMethodField()
@@ -412,6 +430,7 @@ class AdminRoleSerializer(serializers.ModelSerializer):
 
 class AdminUserRolesSerializer(serializers.ModelSerializer):
     roles = serializers.SerializerMethodField(read_only=True)
+    date_joined = serializers.DateTimeField(source="created_at", read_only=True)
     role_ids = serializers.SerializerMethodField(read_only=True)
     privileges = serializers.SerializerMethodField(read_only=True)
     revoked_privilege_ids = serializers.SerializerMethodField(read_only=True)
@@ -426,7 +445,7 @@ class AdminUserRolesSerializer(serializers.ModelSerializer):
             "last_name",
             "maternal_last_name",
             "is_active",
-            "date_joined",
+            "date_joined",  # la columna es fecha_registro (created_at)
             "roles",
             "role_ids",
             "privileges",

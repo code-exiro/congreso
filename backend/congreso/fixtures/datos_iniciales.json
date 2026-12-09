@@ -1,0 +1,58 @@
+[
+{
+ "model": "congreso.fechaimportante",
+ "pk": 1,
+ "fields": {
+  "nombre": "Recepción de resúmenes",
+  "descripcion": "Plazo para que los ponentes envíen, editen o retiren su resumen."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 2,
+ "fields": {
+  "nombre": "Asignación de evaluadores de resúmenes",
+  "descripcion": "Plazo para que el coordinador asigne evaluador a cada resumen (empieza al cerrar la recepción)."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 3,
+ "fields": {
+  "nombre": "Evaluación de resúmenes",
+  "descripcion": "Plazo para que los evaluadores califiquen resúmenes y los ponentes corrijan observaciones."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 4,
+ "fields": {
+  "nombre": "Entrega de extenso",
+  "descripcion": "Plazo para que los ponentes suban o reemplacen su extenso."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 5,
+ "fields": {
+  "nombre": "Asignación de evaluadores de extensos",
+  "descripcion": "Plazo para que el coordinador asigne evaluadores a los extensos."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 6,
+ "fields": {
+  "nombre": "Evaluación de extensos",
+  "descripcion": "Plazo para que los evaluadores califiquen extensos y los ponentes corrijan observaciones."
+ }
+},
+{
+ "model": "congreso.fechaimportante",
+ "pk": 7,
+ "fields": {
+  "nombre": "Realización del congreso",
+  "descripcion": "Fechas en que se lleva a cabo el congreso."
+ }
+}
+]

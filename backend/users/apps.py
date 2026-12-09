@@ -46,7 +46,8 @@ def heal_all_tables_after_migrate(sender, using="default", **kwargs):
                 pk_col = pk_field.column
                 cursor.execute(
                     "SELECT pg_get_serial_sequence(%s, %s);",
-                    [table_name, pk_col],
+                    # Las tablas del diagrama llevan mayúsculas ("Usuario"): hay que pasar el nombre entre comillas.
+                    [quote_name(table_name), pk_col],
                 )
                 seq_row = cursor.fetchone()
                 if seq_row and seq_row[0]:

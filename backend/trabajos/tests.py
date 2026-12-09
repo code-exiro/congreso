@@ -5,7 +5,7 @@ from django.test import TestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from catalogs.models import AcademicLevel, AcademicStatus, Area, Campus, Country, Institution, State
+from catalogs.models import AcademicLevel, AcademicStatus, Area, Campus, Country, DialingCode, Institution, State
 from congreso.models import (
     Actividad, Congreso, CongresoActividad, CongresoFechaImportante, FechaImportante, LimiteTrabajo,
 )
@@ -29,7 +29,7 @@ class SolicitudesPonenteTests(TestCase):
             academic_level=AcademicLevel.objects.get_or_create(degree="Maestría")[0],
             campus=Campus.objects.get_or_create(institution=Institution.objects.get_or_create(name="UNAM")[0], name="Campus de prueba")[0],
             academic_status=AcademicStatus.objects.get_or_create(code="terminado", defaults={"name": "Terminado"})[0], biography="Semblanza de prueba.",
-            dialing_code="+52", mobile_phone="5512345678",
+            lada=DialingCode.objects.filter(code="+52").first(), mobile_phone="5512345678",
         ))
         cls.area = Area.objects.get_or_create(code="FE", defaults={"name": "Electricidad"})[0]
         cls.congreso = Congreso.objects.create(
@@ -157,7 +157,7 @@ class SolicitudesPonenteTests(TestCase):
             state=self.ponente.profile.state, institution=self.ponente.profile.institution,
             academic_level=self.ponente.profile.academic_level, campus=self.ponente.profile.campus,
             academic_status=self.ponente.profile.academic_status, biography="Semblanza de prueba.",
-            dialing_code="+52", mobile_phone="5512345678"))
+            lada=DialingCode.objects.filter(code="+52").first(), mobile_phone="5512345678"))
         opciones = c2.get("/api/trabajos/opciones/").json()["congresos"][0]["actividades"]
         taller = next(a for a in opciones if a["nombre"] == "taller")
         self.assertEqual((taller["usados"], taller["limite"]), (1, 1))
