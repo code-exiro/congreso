@@ -33,6 +33,7 @@ import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 
+import { darkDisabledOutlineSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import {
   createAdminRole,
@@ -213,9 +214,19 @@ function UserRolesDialog({
   onClose,
   onSave,
 }) {
-  const [selectedRoleIds, setSelectedRoleIds] = useState([]);
-  const [revokedPrivIds, setRevokedPrivIds] = useState([]);
-  const [grantedPrivIds, setGrantedPrivIds] = useState([]);
+  const [selectedRoleIds, setSelectedRoleIds] = useState(() =>
+    Array.isArray(targetUser?.role_ids) ? targetUser.role_ids : [],
+  );
+  const [revokedPrivIds, setRevokedPrivIds] = useState(() =>
+    Array.isArray(targetUser?.revoked_privilege_ids)
+      ? targetUser.revoked_privilege_ids
+      : [],
+  );
+  const [grantedPrivIds, setGrantedPrivIds] = useState(() =>
+    Array.isArray(targetUser?.granted_privilege_ids)
+      ? targetUser.granted_privilege_ids
+      : [],
+  );
   const [showAllCatalog, setShowAllCatalog] = useState(false);
 
   const isEditingSelf = Boolean(targetUser && currentUserId && targetUser.id === currentUserId);
@@ -223,29 +234,6 @@ function UserRolesDialog({
     () => (Array.isArray(targetUser?.role_ids) ? targetUser.role_ids : []),
     [targetUser],
   );
-  const initialGrantedPrivIds = useMemo(
-    () =>
-      Array.isArray(targetUser?.granted_privilege_ids)
-        ? targetUser.granted_privilege_ids
-        : [],
-    [targetUser],
-  );
-
-  useEffect(() => {
-    if (!open || !targetUser) return;
-    setSelectedRoleIds(Array.isArray(targetUser.role_ids) ? targetUser.role_ids : []);
-    setRevokedPrivIds(
-      Array.isArray(targetUser.revoked_privilege_ids)
-        ? targetUser.revoked_privilege_ids
-        : [],
-    );
-    setGrantedPrivIds(
-      Array.isArray(targetUser.granted_privilege_ids)
-        ? targetUser.granted_privilege_ids
-        : [],
-    );
-    setShowAllCatalog(false);
-  }, [open, targetUser]);
 
   // Rol 'administrador' y sus privilegios base (protegidos cuando el admin se edita a sí mismo)
   const adminRole = useMemo(
@@ -611,6 +599,7 @@ function UserRolesDialog({
                           borderColor: "#38bdf8",
                           bgcolor: "rgba(56, 189, 248, 0.12)",
                         },
+                        ...darkDisabledOutlineSx,
                       }}
                     >
                       Modo de solo lectura
@@ -629,6 +618,7 @@ function UserRolesDialog({
                         borderRadius: "8px",
                         color: "#e7c77d",
                         borderColor: "rgba(231, 199, 125, 0.4)",
+                        ...darkDisabledOutlineSx,
                       }}
                     >
                       Restaurar por defecto del rol
@@ -883,30 +873,19 @@ function RoleFormDialog({
   onClose,
   onSave,
 }) {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [isActive, setIsActive] = useState(true);
-  const [selectedPrivIds, setSelectedPrivIds] = useState([]);
+  const [name, setName] = useState(() => editingRole?.name || "");
+  const [description, setDescription] = useState(() => editingRole?.description || "");
+  const [isActive, setIsActive] = useState(() =>
+    editingRole ? Boolean(editingRole.is_active) : true,
+  );
+  const [selectedPrivIds, setSelectedPrivIds] = useState(() =>
+    (editingRole?.privileges || []).map((p) => p.id),
+  );
 
   const initialRolePrivIds = useMemo(
     () => (editingRole?.privileges || []).map((p) => p.id),
     [editingRole],
   );
-
-  useEffect(() => {
-    if (!open) return;
-    if (editingRole) {
-      setName(editingRole.name || "");
-      setDescription(editingRole.description || "");
-      setIsActive(Boolean(editingRole.is_active));
-      setSelectedPrivIds((editingRole.privileges || []).map((p) => p.id));
-    } else {
-      setName("");
-      setDescription("");
-      setIsActive(true);
-      setSelectedPrivIds([]);
-    }
-  }, [open, editingRole]);
 
   const groupedPrivileges = useMemo(
     () => groupPrivilegesByCategory(allPrivileges),
@@ -1594,6 +1573,7 @@ export default function AdminRolesPrivilegesPage() {
           ) : editingUser ? (
             /* Vista integrada para asignar/quitar roles y personalizar privilegios de un usuario */
             <UserRolesDialog
+              key={editingUser.id}
               open={Boolean(editingUser)}
               targetUser={editingUser}
               currentUserId={user?.id}
@@ -1610,6 +1590,7 @@ export default function AdminRolesPrivilegesPage() {
           ) : roleDialogOpen ? (
             /* Vista integrada para crear/editar un rol y sus privilegios */
             <RoleFormDialog
+              key={editingRole?.id ?? "new"}
               open={roleDialogOpen}
               editingRole={editingRole}
               isCurrentUsersRole={Boolean(
@@ -1693,16 +1674,19 @@ export default function AdminRolesPrivilegesPage() {
               </Typography>
             </Box>
           ) : (
-            <TableContainer sx={{ flexGrow: 1 }}>
+            <TableContainer sx={{ flexGrow: 1, overflowX: { xs: "auto", md: "hidden" } }}>
               <Table
                 size="medium"
                 aria-label="Usuarios dados de alta y sus roles"
                 sx={{
-                  minWidth: 820,
+                  width: "100%",
+                  minWidth: { xs: 680, md: 0 },
+                  tableLayout: { xs: "auto", md: "fixed" },
                   "& .MuiTableCell-root": {
                     borderColor: "rgba(255, 255, 255, 0.08)",
                     color: "#d6deeb",
-                    py: 2,
+                    py: 1.8,
+                    px: { xs: 1.25, lg: 1.75 },
                   },
                 }}
               >
@@ -1719,11 +1703,11 @@ export default function AdminRolesPrivilegesPage() {
                   }}
                 >
                   <TableRow>
-                    <TableCell>Usuario</TableCell>
-                    <TableCell>Roles asignados</TableCell>
-                    <TableCell>Privilegios activos</TableCell>
-                    <TableCell>Estado</TableCell>
-                    <TableCell align="right">Acciones</TableCell>
+                    <TableCell sx={{ width: { md: "22%", lg: "22%" } }}>Usuario</TableCell>
+                    <TableCell sx={{ width: { md: "34%", lg: "36%" } }}>Roles asignados</TableCell>
+                    <TableCell sx={{ width: { md: "15%", lg: "14%" } }}>Privilegios activos</TableCell>
+                    <TableCell sx={{ width: { md: "9%", lg: "9%" } }}>Estado</TableCell>
+                    <TableCell align="right" sx={{ width: { md: "20%", lg: "19%" } }}>Acciones</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -1741,7 +1725,7 @@ export default function AdminRolesPrivilegesPage() {
                         }}
                       >
                         <TableCell>
-                          <Stack direction="row" spacing={1} alignItems="center">
+                          <Stack direction="row" spacing={0.8} alignItems="center" flexWrap="wrap" useFlexGap>
                             <Typography variant="body2" sx={{ fontWeight: 750, color: "#ffffff" }}>
                               {fullNameOf(u)}
                             </Typography>
@@ -1760,13 +1744,23 @@ export default function AdminRolesPrivilegesPage() {
                               />
                             )}
                           </Stack>
-                          <Typography variant="caption" sx={{ color: "#94a3b8" }}>
+                          <Typography variant="caption" sx={{ color: "#94a3b8", display: "block", overflowWrap: "anywhere", mt: 0.25 }}>
                             {u.email}
                           </Typography>
                         </TableCell>
 
                         <TableCell>
-                          <Stack direction="row" spacing={0.8} flexWrap="wrap" useFlexGap>
+                          <Box
+                            sx={{
+                              display: "grid",
+                              gridTemplateColumns: {
+                                xs: "repeat(2, max-content)",
+                                lg: "repeat(3, max-content)",
+                              },
+                              gap: 0.75,
+                              alignItems: "center",
+                            }}
+                          >
                             {(u.roles || []).length > 0 ? (
                               u.roles.map((r) => (
                                 <Chip
@@ -1779,19 +1773,22 @@ export default function AdminRolesPrivilegesPage() {
                                   }
                                   label={r.name}
                                   sx={{
+                                    height: 26,
+                                    fontSize: "0.74rem",
                                     bgcolor: "rgba(255, 255, 255, 0.06)",
                                     color: "#ffffff",
                                     border: "1px solid rgba(231, 199, 125, 0.32)",
                                     fontWeight: 700,
+                                    "& .MuiChip-label": { px: 0.9 },
                                   }}
                                 />
                               ))
                             ) : (
-                              <Typography variant="caption" sx={{ color: "#94a3b8" }}>
+                              <Typography variant="caption" sx={{ color: "#94a3b8", gridColumn: "1 / -1" }}>
                                 Sin roles asignados
                               </Typography>
                             )}
-                          </Stack>
+                          </Box>
                         </TableCell>
 
                         <TableCell>
@@ -1873,7 +1870,13 @@ export default function AdminRolesPrivilegesPage() {
                                 setDialogError("");
                                 setEditingUser(u);
                               }}
-                              sx={outlineGoldButtonSx}
+                              sx={{
+                                ...outlineGoldButtonSx,
+                                py: 0.65,
+                                px: 1.25,
+                                fontSize: "0.78rem",
+                                whiteSpace: "nowrap",
+                              }}
                             >
                               Roles y privilegios
                             </Button>

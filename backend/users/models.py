@@ -1,8 +1,10 @@
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
 from django.db.models.functions import Lower
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 
 from .managers import UserManager
@@ -90,10 +92,23 @@ class Profile(models.Model):
         )
 
     def save(self, *args, **kwargs):
+        old_name = ""
+        if self.pk:
+            old_name = (
+                Profile.objects.filter(pk=self.pk)
+                .values_list("profile_picture", flat=True)
+                .first()
+                or ""
+            )
+        storage = self.profile_picture.storage
         self.is_complete = self.calculate_is_complete()
         if kwargs.get("update_fields") is not None:
             kwargs["update_fields"] = set(kwargs["update_fields"]) | {"is_complete"}
-        return super().save(*args, **kwargs)
+        result = super().save(*args, **kwargs)
+        new_name = self.profile_picture.name or ""
+        if old_name and old_name != new_name:
+            transaction.on_commit(lambda s=storage, name=old_name: _delete_profile_picture_file(s, name))
+        return result
 
     def __str__(self):
         return f"Perfil de {self.user.email}"
@@ -102,6 +117,25 @@ class Profile(models.Model):
         db_table = "Perfil"
         verbose_name = "perfil"
         verbose_name_plural = "perfiles"
+
+
+def _delete_profile_picture_file(storage, file_name):
+    """Elimina físicamente la foto anterior del almacenamiento cuando ya ningún perfil la usa."""
+    if not file_name or Profile.objects.filter(profile_picture=file_name).exists():
+        return
+    try:
+        if storage.exists(file_name):
+            storage.delete(file_name)
+    except OSError:
+        pass
+
+
+@receiver(post_delete, sender=Profile)
+def _cleanup_profile_picture_on_delete(sender, instance, **kwargs):
+    file_name = instance.profile_picture.name or ""
+    if file_name:
+        storage = instance.profile_picture.storage
+        transaction.on_commit(lambda s=storage, name=file_name: _delete_profile_picture_file(s, name))
 
 
 class UserArea(models.Model):

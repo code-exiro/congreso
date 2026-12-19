@@ -13,6 +13,7 @@ import {
   Typography,
 } from "@mui/material";
 
+import { darkDisabledGoldSx, darkFieldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { cargarArchivo, enviarPago, getMisPagos, mensajeError } from "../api/pagosApi";
 
@@ -33,14 +34,10 @@ const goldButtonSx = {
   textTransform: "none",
   boxShadow: "none",
   "&:hover": { bgcolor: "#f2d99c", boxShadow: "none" },
+  ...darkDisabledGoldSx,
 };
 
-const fieldSx = {
-  "& .MuiInputBase-root": { color: "#fff" },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.7)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.25)" },
-  "& .MuiSvgIcon-root": { color: "#fff" },
-};
+const fieldSx = darkFieldSx;
 
 export const COLOR_ESTADO = {
   sin_enviar: { bg: "rgba(148,163,184,0.2)", fg: "#cbd5e1" },

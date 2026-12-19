@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/context/AuthContext'
 import apiClient from '../../../shared/api/apiClient'
@@ -351,6 +351,31 @@ export default function App() {
   const [guardado, setGuardado] = useState('')
   const [primaryColor, setPrimaryColor] = useState('#151b29')
   const [secondaryColor, setSecondaryColor] = useState('#e2c275')
+  const [headerScrolled, setHeaderScrolled] = useState(false)
+  const [headerHidden, setHeaderHidden] = useState(false)
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || window.pageYOffset || 0
+      if (y <= 40) {
+        setHeaderScrolled(false)
+        setHeaderHidden(false)
+      } else {
+        setHeaderScrolled(true)
+        if (y > 140 && y > lastScrollY.current + 8) {
+          setHeaderHidden(true)
+        } else if (y < lastScrollY.current - 8) {
+          setHeaderHidden(false)
+        }
+      }
+      lastScrollY.current = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const isHeaderHidden = headerHidden && !open && !adminEnabled
 
   // Estado editable de Convocatoria
   const [convocatoria, setConvocatoria] = useState({
@@ -604,7 +629,7 @@ export default function App() {
         '--gold': secondaryColor,
       }}
     >
-      <header className="hdr">
+      <header className={`hdr ${headerScrolled ? 'hdr--scrolled' : ''} ${isHeaderHidden ? 'hdr--hidden' : ''}`}>
         <button className="logo" onClick={() => nav('convocatoria')}>
           <img src="/images/logo_congreso.jpeg" alt="Logo CONING" className="crest-img" />
           <span><b>CONING</b><small>Sistema del Congreso de Ingenierías</small></span>

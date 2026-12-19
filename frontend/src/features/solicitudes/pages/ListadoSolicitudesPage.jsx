@@ -18,6 +18,7 @@ import {
 } from "@mui/material";
 import RefreshOutlinedIcon from "@mui/icons-material/RefreshOutlined";
 
+import { darkFieldSx, darkNeutralChipSx, solidDisabledGoldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { abrirArchivo, asignarEvaluador, dictaminarSolicitud, listarEvaluadores, listarTodasSolicitudes, mensajeError, quitarEvaluador } from "../api/solicitudesApi";
 
@@ -38,14 +39,12 @@ const goldButtonSx = {
   textTransform: "none",
   boxShadow: "none",
   "&:hover": { bgcolor: "#f2d99c", boxShadow: "none" },
+  ...solidDisabledGoldSx,
 };
 
 const fieldSx = {
   minWidth: 180,
-  "& .MuiInputBase-root": { color: "#fff" },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.7)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.25)" },
-  "& .MuiSvgIcon-root": { color: "#fff" },
+  ...darkFieldSx,
 };
 
 const etiquetaFase = (nombre) =>
@@ -204,7 +203,12 @@ export default function ListadoSolicitudesPage({ soloActivos = false }) {
               <Stack direction="row" gap={1} flexWrap="wrap" alignItems="center" sx={{ mb: 1 }}>
                 <Chip size="small" label={s.clave} sx={{ bgcolor: "rgba(231,199,125,0.2)", color: "#e7c77d", fontWeight: 700 }} />
                 <Chip size="small" label={s.actividad.nombre} variant="outlined" sx={{ color: "#fff", borderColor: "rgba(255,255,255,0.4)" }} />
-                <Chip size="small" label={etiquetaFase(s.fase.nombre)} color={colorFase(s.fase.nombre)} />
+                <Chip
+                  size="small"
+                  label={etiquetaFase(s.fase.nombre)}
+                  color={colorFase(s.fase.nombre) === "default" ? undefined : colorFase(s.fase.nombre)}
+                  sx={colorFase(s.fase.nombre) === "default" ? darkNeutralChipSx : undefined}
+                />
                 <Typography variant="caption" sx={{ opacity: 0.7 }}>
                   {s.congreso.nombre} {s.congreso.edicion} · {s.area.nombre}
                 </Typography>

@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 
+import { darkDisabledGoldSx, darkFieldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import {
   agregarExcepcion, agregarExcepcionEvaluador, editarActividad, editarCongreso, getLimites, mensajeError, quitarExcepcion, quitarExcepcionEvaluador,
@@ -36,14 +37,10 @@ const goldButtonSx = {
   textTransform: "none",
   boxShadow: "none",
   "&:hover": { bgcolor: "#f2d99c", boxShadow: "none" },
+  ...darkDisabledGoldSx,
 };
 
-const fieldSx = {
-  "& .MuiInputBase-root": { color: "#fff" },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.7)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.25)" },
-  "& .MuiSvgIcon-root": { color: "#fff" },
-};
+const fieldSx = darkFieldSx;
 
 function FilaCongreso({ congreso, onGuardar }) {
   const [valor, setValor] = useState(String(congreso.max_trabajos_por_evaluador));

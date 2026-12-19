@@ -1,0 +1,697 @@
+{
+  "tipos_patrocinador": [
+    {
+      "id": 1,
+      "nombre": "institucion"
+    },
+    {
+      "id": 2,
+      "nombre": "organizacion"
+    },
+    {
+      "id": 3,
+      "nombre": "PAPIME"
+    },
+    {
+      "id": 4,
+      "nombre": "PAPIIT"
+    },
+    {
+      "id": 5,
+      "nombre": "PYAPIME"
+    },
+    {
+      "id": 6,
+      "nombre": "PAPY"
+    },
+    {
+      "id": 7,
+      "nombre": "PAIPA"
+    }
+  ],
+  "patrocinadores": [
+    {
+      "id": 1,
+      "nombre": "FES CUAUTITLAN",
+      "tipo_id": 1,
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "DGTIC",
+      "tipo_id": 1,
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "ECC Tech",
+      "tipo_id": 2,
+      "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "PE101623",
+      "tipo_id": 3,
+      "activo": true
+    },
+    {
+      "id": 5,
+      "nombre": "PE108322",
+      "tipo_id": 3,
+      "activo": true
+    },
+    {
+      "id": 6,
+      "nombre": "PE104507",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 7,
+      "nombre": "PE101912",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 8,
+      "nombre": "IT104212",
+      "tipo_id": 4,
+      "activo": false
+    },
+    {
+      "id": 9,
+      "nombre": "PE102015",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 10,
+      "nombre": "PE101218",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 11,
+      "nombre": "PE100222",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 12,
+      "nombre": "PE102724",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 13,
+      "nombre": "PE102926",
+      "tipo_id": 3,
+      "activo": false
+    },
+    {
+      "id": 14,
+      "nombre": "Laboratorio de Energias Renovables",
+      "tipo_id": 2,
+      "activo": true
+    }
+  ],
+  "conceptos_cuota": [
+    {
+      "id": 1,
+      "nombre": "Comunidad Que no pertenezca a una licenciatura unam"
+    },
+    {
+      "id": 2,
+      "nombre": "Alumnos de Licenciatura con credencial vigente"
+    }
+  ],
+  "actividades": [
+    {
+      "id": 1,
+      "nombre": "ponencia",
+      "evaluadores": 2
+    },
+    {
+      "id": 2,
+      "nombre": "taller",
+      "evaluadores": 1
+    },
+    {
+      "id": 3,
+      "nombre": "conferencia_magistral",
+      "evaluadores": 2
+    },
+    {
+      "id": 4,
+      "nombre": "cartel",
+      "evaluadores": 1
+    }
+  ],
+  "limites_trabajo": [
+    {
+      "actividad_id": 1,
+      "limite": 5
+    },
+    {
+      "actividad_id": 2,
+      "limite": 1
+    },
+    {
+      "actividad_id": 3,
+      "limite": 2
+    },
+    {
+      "actividad_id": 4,
+      "limite": 1
+    }
+  ],
+  "campus_congreso": [
+    {
+      "id": 1,
+      "nombre": "campo 1"
+    },
+    {
+      "id": 2,
+      "nombre": "campo 4"
+    },
+    {
+      "id": 3,
+      "nombre": "campo virtual"
+    }
+  ],
+  "edificios": [
+    {
+      "id": 1,
+      "campus_id": 2,
+      "nombre": "Unidad de Seminarios"
+    },
+    {
+      "id": 2,
+      "campus_id": 2,
+      "nombre": "A7"
+    },
+    {
+      "id": 3,
+      "campus_id": 3,
+      "nombre": "entorno virtual"
+    }
+  ],
+  "aulas": [
+    {
+      "id": 1,
+      "edificio_id": 1,
+      "nombre": "Auditorio Keller",
+      "capacidad": 50
+    },
+    {
+      "id": 2,
+      "edificio_id": 1,
+      "nombre": "Sala de Multiusos",
+      "capacidad": 50
+    },
+    {
+      "id": 3,
+      "edificio_id": 2,
+      "nombre": "Aula Magna",
+      "capacidad": 50
+    },
+    {
+      "id": 4,
+      "edificio_id": 1,
+      "nombre": "Explanada Unidad de Seminario",
+      "capacidad": 50
+    },
+    {
+      "id": 5,
+      "edificio_id": 3,
+      "nombre": "Sala Virtual",
+      "capacidad": 50
+    }
+  ],
+  "documentos": [
+    {
+      "nombre": "carta_aceptacion_Resumen",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion de una propuesta de trabajo, dando paso al posterior desarrollo del mismo mediante un extenso",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_resumen",
+      "descripcion": "Es el documento de respuesta de parte del comité organizacional que rechaza una propuesta de trabajo, especificando los errores que el resumen contenga y/o sus correcciones recomendadas",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "extenso",
+      "descripcion": "Es el documento redactado por el ponente dentro del cual desarrolla el tema aprobado en el resumen",
+      "tipo": "DOC"
+    },
+    {
+      "nombre": "rayado_observaciones",
+      "descripcion": "Es el documento donde los evaluadores registraran sus observaciones sobre el pdf generado a partir del archivo doc del extenso",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "extenso_corregido",
+      "descripcion": "Es el documento del extenso proporcionado por el ponente, con las correcciones y observaciones que los evaluadores hicieron",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_aceptacion_extenso",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion del contenido desarrollado dentro del extenso para poder ser presentado",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_extenso",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que rechaza el desarrollo del contenido del extenso, especificando las causas o correcciones pertinentes",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "video_trabajo",
+      "descripcion": "Es el archivo MP4 grabado, editado y proporcionado por el ponente en el cual expone los contenidos de su ponencia para la visualizacion asincrona de los contenidos de su trabajo",
+      "tipo": "MP4"
+    },
+    {
+      "nombre": "carta_aceptacion_Video",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion de los contenidos y la visualización correcta del video correspondiente",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_Video",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional donde rechaza los contenidos y/o la visualización correcta del video especificando las causas o correcciones pertinentes",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "presentacion_trabajo",
+      "descripcion": "Es el archivo Power Point diseñado, desarrollado y proporcionado por el ponente en el cual expone los contenidos de su ponencia para la consulta asincrona de los mismos.",
+      "tipo": "PPTX"
+    },
+    {
+      "nombre": "carta_aceptacion_presentacion",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion del contenido y diseño de la presentacion correspondiente al trabajo",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_presentacion",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que rechaza el contenido y/o diseño de la presentacion correspondiente al trabajo, especificando las causas o correcciones pertinentes",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "cartel",
+      "descripcion": "Es el archivo o imagen JPG cuyo contenido expone el desarrollo de un tema especifico con el fin de que se exponga al publico en general mientras transcurre el congreso.",
+      "tipo": "PDF/JPG"
+    },
+    {
+      "nombre": "carta_aceptacion_cartel",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion de una propuesta de cartel",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_cartel",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que rechaza la propuesta de un cartel debido al contenido y/o diseño del mismo, especificando las causas o correcciones pertinentes",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "articulo_revista",
+      "descripcion": "Es el documento redactado por un autor dentro del cual desarrolla el tema de un trabajo o investigacion con el fin de ser publicado en la revista",
+      "tipo": "DOC"
+    },
+    {
+      "nombre": "carta_aceptacion_revista",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que valida la aceptacion de una propuesta de articulo y confirma su publicacion en la revista",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "carta_rechazo_revista",
+      "descripcion": "Es el documento de respuesta de  parte del comité organizacional que rechaza la propuesta de un articulo debido al contenido del mismo, especificando las causas o correcciones pertinentes",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "cesion_derechos_firmado",
+      "descripcion": "Es el documento firmado porporcionado por un ponente y los coautores en el cual otorga su permiso para el uso, divulgación y publicación de su trabajo",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "constancia_participacion",
+      "descripcion": "Documento oficial que acredita y valida la participacion de una ponencia de una persona en el congreso respaldando su valor curricular.",
+      "tipo": "PDF"
+    },
+    {
+      "nombre": "constancia_publicacion",
+      "descripcion": "Documento oficial expedido por el comité que valida cuando un artículo o ponencia fue evaluado, aprobado y publicado en una edicion  de la revista.",
+      "tipo": "PDF"
+    }
+  ],
+  "fases": [
+    {
+      "id": 1,
+      "actividad_id": 1,
+      "nombre": "resumen_enviado",
+      "descripcion": "se asigna cuando el ponente realiza el registro de resumen como solicitud de trabajo",
+      "secuencia": 1,
+      "activa": true
+    },
+    {
+      "id": 2,
+      "actividad_id": 1,
+      "nombre": "resumen_evaluacion",
+      "descripcion": "se asigna cuando resumen se encuentra en revision",
+      "secuencia": 2,
+      "activa": true
+    },
+    {
+      "id": 3,
+      "actividad_id": 1,
+      "nombre": "resumen_rechazado",
+      "descripcion": "se asigna cuando el resumen revisado no cuenta con las especificaciones correspondientes",
+      "secuencia": 3,
+      "activa": true
+    },
+    {
+      "id": 4,
+      "actividad_id": 1,
+      "nombre": "extenso_enviado",
+      "descripcion": "se asigna cuando el ponente con un rresumen aprobado, realiza el registro del extenso",
+      "secuencia": 4,
+      "activa": true
+    },
+    {
+      "id": 5,
+      "actividad_id": 1,
+      "nombre": "extenso_evaluacion",
+      "descripcion": "se asigna cuando el extenso activo ya ha sido asignado a uno o mas evaluadores para su revision",
+      "secuencia": 5,
+      "activa": true
+    },
+    {
+      "id": 6,
+      "actividad_id": 1,
+      "nombre": "extenso_rechazado",
+      "descripcion": "se asigna cuando el o los evaluadores consideran que el extenso no cumple con los requisitos necesarios para ser presentado",
+      "secuencia": 6,
+      "activa": true
+    },
+    {
+      "id": 7,
+      "actividad_id": 1,
+      "nombre": "Extenso_aprobado",
+      "descripcion": "se asigna cuando el ponente realiza las correcciones señaladas por el o los evaluadores, por lo que su extenso puede presentarse",
+      "secuencia": 7,
+      "activa": true
+    },
+    {
+      "id": 8,
+      "actividad_id": 1,
+      "nombre": "video_evaluar",
+      "descripcion": "se asigna cuando el ponente sube el video correspondiente al trabajo a presentar, pero aun deberá ser aprobado por el coordinador",
+      "secuencia": 8,
+      "activa": true
+    },
+    {
+      "id": 9,
+      "actividad_id": 1,
+      "nombre": "video_rechazado",
+      "descripcion": "se asigna cuando el video subido no concuerda con el tema del trabajo o en su defecto presenta alguna falla (mala calidad, sin audio, etc)",
+      "secuencia": 9,
+      "activa": true
+    },
+    {
+      "id": 10,
+      "actividad_id": 1,
+      "nombre": "video_aprobado",
+      "descripcion": "se asigna cuando el video subido ha sido revisado y concuerda con el trabajo ademas de que puede visualizarse correctamente",
+      "secuencia": 10,
+      "activa": true
+    },
+    {
+      "id": 11,
+      "actividad_id": 1,
+      "nombre": "presentacion_evaluar",
+      "descripcion": "se asigna cuando el ponente sube la presentacion correspondiente al trabajo a presentar, pero aun debe ser aprobada por el coordinador",
+      "secuencia": 11,
+      "activa": true
+    },
+    {
+      "id": 12,
+      "actividad_id": 1,
+      "nombre": "presentacion_rechazada",
+      "descripcion": "se asigna cuando la presentacion subida no concuerda con el tema del trabajo o en su defecto presenta alguna falla (formato, citas, etc)",
+      "secuencia": 12,
+      "activa": true
+    },
+    {
+      "id": 13,
+      "actividad_id": 1,
+      "nombre": "presentancion_aprobada",
+      "descripcion": "se asigna cuando la presentacion subida ha sido revisada y concuerda con el trabajo, asi como de presentar los requisitos necesarios",
+      "secuencia": 13,
+      "activa": true
+    },
+    {
+      "id": 14,
+      "actividad_id": 2,
+      "nombre": "resumen_enviado",
+      "descripcion": "se asigna cuando el ponente realiza el registro de resumen como solicitud de trabajo para impartir un taller",
+      "secuencia": 1,
+      "activa": true
+    },
+    {
+      "id": 15,
+      "actividad_id": 2,
+      "nombre": "resumen_evaluacion",
+      "descripcion": "se asigna cuando resumen del contenido del taller se encuentra en revision",
+      "secuencia": 2,
+      "activa": true
+    },
+    {
+      "id": 16,
+      "actividad_id": 2,
+      "nombre": "resumen_rechazado",
+      "descripcion": "se asigna cuando el resumen revisado no cuenta con las especificaciones correspondientes para poder impartir el taller",
+      "secuencia": 3,
+      "activa": true
+    },
+    {
+      "id": 17,
+      "actividad_id": 2,
+      "nombre": "resumen_aprobado",
+      "descripcion": "se asigna cuando el resumen del taller cuenta con los requisitos necesarios para poder impartir su contenido",
+      "secuencia": 4,
+      "activa": true
+    },
+    {
+      "id": 18,
+      "actividad_id": 3,
+      "nombre": "resumen_enviado",
+      "descripcion": "se asigna cuando el ponente realiza el registro de resumen como solicitud de trabajo para exponerse en una conferencia magistral",
+      "secuencia": 1,
+      "activa": true
+    },
+    {
+      "id": 19,
+      "actividad_id": 3,
+      "nombre": "resumen_evaluacion",
+      "descripcion": "se asigna cuando resumen de la exposición se encuentra en revision",
+      "secuencia": 2,
+      "activa": true
+    },
+    {
+      "id": 20,
+      "actividad_id": 3,
+      "nombre": "resumen rechazado",
+      "descripcion": "se asigna cuando el resumen revisado no cuenta con las especificaciones correspondientes o los conocimientos necesarios del tema para exponerse",
+      "secuencia": 3,
+      "activa": true
+    },
+    {
+      "id": 21,
+      "actividad_id": 3,
+      "nombre": "resumen_aprobado",
+      "descripcion": "se asigna cuando el resumen de la conferencia magistral cuenta con los requisitos y contenidos necesarios para poder ser expuesto como tal",
+      "secuencia": 4,
+      "activa": true
+    },
+    {
+      "id": 22,
+      "actividad_id": 4,
+      "nombre": "cartel_enviado",
+      "descripcion": "se asigna cuando el ponente realiza el registro de un cartel como solicitud para poder ser expuesto durante el congreso",
+      "secuencia": 1,
+      "activa": true
+    },
+    {
+      "id": 23,
+      "actividad_id": 4,
+      "nombre": "cartel_evaluacion",
+      "descripcion": "se asigna cuando el cartel registrado se encuentra en revision",
+      "secuencia": 2,
+      "activa": true
+    },
+    {
+      "id": 24,
+      "actividad_id": 4,
+      "nombre": "cartel_rechazado",
+      "descripcion": "se asigna cuando el contenido del cartel no es adecuado o el cartel mismo no cumple con los requisitos minimo especificados para su exposicion",
+      "secuencia": 3,
+      "activa": true
+    },
+    {
+      "id": 25,
+      "actividad_id": 4,
+      "nombre": "cartel_aprobado",
+      "descripcion": "se asigna cuando el contenido, diseño y formato del cartel son los adecuados para que este sea expuesto durante el congreso",
+      "secuencia": 4,
+      "activa": true
+    },
+    {
+      "id": 30,
+      "actividad_id": 1,
+      "nombre": "resumen_aprobado",
+      "descripcion": "se asigna cuando el comité aprueba el resumen y el ponente puede enviar su extenso (fase adicional: no viene en la hoja)",
+      "secuencia": 3,
+      "activa": true
+    }
+  ],
+  "preguntas": [
+    {
+      "id": 7,
+      "fase_id": 5,
+      "texto": "¿El trabajo se encuentra realizado en la plantilla de extenso?"
+    },
+    {
+      "id": 8,
+      "fase_id": 5,
+      "texto": "¿El trabajo cumple con el formato solicitado (Tipo, tamaño de letra, margenes, tamaño de la hoja, datos, alineacion, enumeracion de renglones, etc)?"
+    },
+    {
+      "id": 9,
+      "fase_id": 5,
+      "texto": "¿El trabajo esta descrito ordenadamente como corresponde a la categoria?"
+    },
+    {
+      "id": 10,
+      "fase_id": 5,
+      "texto": "¿El artículo está libre de errores técnicos y científicos?"
+    },
+    {
+      "id": 11,
+      "fase_id": 5,
+      "texto": "¿El cuerpo del artículo está claramente descrito (antecedentes, metodología, etc.)?"
+    },
+    {
+      "id": 12,
+      "fase_id": 5,
+      "texto": "¿La redacción del artículo es entendible?"
+    },
+    {
+      "id": 13,
+      "fase_id": 5,
+      "texto": "¿Presenta objetivos claros y presenta solidez científica?"
+    },
+    {
+      "id": 14,
+      "fase_id": 5,
+      "texto": "¿Es una propuesta innovadora, no presenta similitud (fusil) con otro artículo publicado con anterioridad?"
+    },
+    {
+      "id": 15,
+      "fase_id": 5,
+      "texto": "¿Las figuras son claras, se usa simbología y unidades comunes?"
+    },
+    {
+      "id": 16,
+      "fase_id": 5,
+      "texto": "¿Las figuras y tablas cuentan con fuente o referencia?"
+    },
+    {
+      "id": 17,
+      "fase_id": 5,
+      "texto": "¿Cuenta con el nivel para publicarse en la revista electrónica?"
+    },
+    {
+      "id": 18,
+      "fase_id": 5,
+      "texto": "¿La información contenida está libre de  copias de libros, revistas, etc.?"
+    },
+    {
+      "id": 30,
+      "fase_id": 2,
+      "texto": "¿El resumen describe con claridad el objetivo del trabajo?"
+    },
+    {
+      "id": 31,
+      "fase_id": 2,
+      "texto": "¿El resumen indica la metodología y los resultados esperados u obtenidos?"
+    },
+    {
+      "id": 32,
+      "fase_id": 2,
+      "texto": "¿El trabajo corresponde al área y al tipo de participación elegidos?"
+    },
+    {
+      "id": 33,
+      "fase_id": 15,
+      "texto": "¿El resumen describe con claridad el objetivo del trabajo?"
+    },
+    {
+      "id": 34,
+      "fase_id": 15,
+      "texto": "¿El resumen indica la metodología y los resultados esperados u obtenidos?"
+    },
+    {
+      "id": 35,
+      "fase_id": 15,
+      "texto": "¿El trabajo corresponde al área y al tipo de participación elegidos?"
+    },
+    {
+      "id": 36,
+      "fase_id": 19,
+      "texto": "¿El resumen describe con claridad el objetivo del trabajo?"
+    },
+    {
+      "id": 37,
+      "fase_id": 19,
+      "texto": "¿El resumen indica la metodología y los resultados esperados u obtenidos?"
+    },
+    {
+      "id": 38,
+      "fase_id": 19,
+      "texto": "¿El trabajo corresponde al área y al tipo de participación elegidos?"
+    }
+  ],
+  "fechas_importantes": [
+    {
+      "id": 1,
+      "nombre": "Recepción de resúmenes",
+      "descripcion": "Plazo para que los ponentes envíen, editen o retiren su resumen."
+    },
+    {
+      "id": 2,
+      "nombre": "Asignación de evaluadores de resúmenes",
+      "descripcion": "Plazo para que el coordinador asigne evaluador a cada resumen (empieza al cerrar la recepción)."
+    },
+    {
+      "id": 3,
+      "nombre": "Evaluación de resúmenes",
+      "descripcion": "Plazo para que los evaluadores califiquen resúmenes y los ponentes corrijan observaciones."
+    },
+    {
+      "id": 4,
+      "nombre": "Entrega de extenso",
+      "descripcion": "Plazo para que los ponentes suban o reemplacen su extenso."
+    },
+    {
+      "id": 5,
+      "nombre": "Asignación de evaluadores de extensos",
+      "descripcion": "Plazo para que el coordinador asigne evaluadores a los extensos."
+    },
+    {
+      "id": 6,
+      "nombre": "Evaluación de extensos",
+      "descripcion": "Plazo para que los evaluadores califiquen extensos y los ponentes corrijan observaciones."
+    },
+    {
+      "id": 7,
+      "nombre": "Realización del congreso",
+      "descripcion": "Fechas en que se lleva a cabo el congreso."
+    }
+  ]
+}
