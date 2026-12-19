@@ -5,6 +5,7 @@ import {
 } from "@mui/material";
 
 import apiClient from "../../../shared/api/apiClient";
+import { darkCheckboxSx, darkDisabledGoldSx, darkFieldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { mensajeError } from "../../solicitudes/api/solicitudesApi";
 
@@ -103,17 +104,17 @@ export default function AutorizacionConstanciasPage() {
 
       <Paper elevation={0} sx={{ ...glassPaperSx, p: { xs: 2, md: 3 } }}>
         <Stack direction={{ xs: "column", md: "row" }} gap={2} sx={{ mb: 2 }}>
-          <TextField select size="small" label="Congreso" value={congreso} onChange={(e) => setCongreso(e.target.value)} sx={{ minWidth: 220 }}>
+          <TextField select size="small" label="Congreso" value={congreso} onChange={(e) => setCongreso(e.target.value)} sx={{ ...darkFieldSx, minWidth: 220 }}>
             <MenuItem value="">Todos</MenuItem>
             {datos?.congresos.map((c) => <MenuItem key={c.id} value={c.id}>{c.nombre}</MenuItem>)}
           </TextField>
-          <TextField select size="small" label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} sx={{ minWidth: 200 }}>
+          <TextField select size="small" label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} sx={{ ...darkFieldSx, minWidth: 200 }}>
             <MenuItem value="">Todos</MenuItem>
             {Object.entries(ESTADO).map(([k, v]) => <MenuItem key={k} value={k}>{v.texto}</MenuItem>)}
           </TextField>
-          <TextField size="small" label="Buscar persona, correo o trabajo" value={q} onChange={(e) => setQ(e.target.value)} sx={{ flex: 1 }} />
+          <TextField size="small" label="Buscar persona, correo o trabajo" value={q} onChange={(e) => setQ(e.target.value)} sx={{ ...darkFieldSx, flex: 1 }} />
           <Button variant="contained" disabled={!seleccion.length || trabajando} onClick={() => autorizar(seleccion)}
-            sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" } }}>
+            sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" }, ...darkDisabledGoldSx }}>
             Autorizar seleccionadas ({seleccion.length})
           </Button>
         </Stack>
@@ -130,8 +131,8 @@ export default function AutorizacionConstanciasPage() {
             <Table size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell padding="checkbox">
-                    <Checkbox checked={todas} onChange={() => setSeleccion(todas ? [] : autorizables.map((f) => f.id))} sx={{ color: "#fff" }} />
+                  <TableCell padding="checkbox" sx={{ borderColor: "rgba(255,255,255,0.12)" }}>
+                    <Checkbox checked={todas} onChange={() => setSeleccion(todas ? [] : autorizables.map((f) => f.id))} sx={darkCheckboxSx} />
                   </TableCell>
                   {["Persona", "Trabajo", "Constancia", "Estado", ""].map((h) => (
                     <TableCell key={h} sx={{ color: "#e7c77d", fontWeight: 800, borderColor: "rgba(255,255,255,0.12)" }}>{h}</TableCell>
@@ -144,7 +145,7 @@ export default function AutorizacionConstanciasPage() {
                   return (
                     <TableRow key={f.id}>
                       <TableCell padding="checkbox" sx={{ borderColor: "rgba(255,255,255,0.08)" }}>
-                        <Checkbox disabled={f.estado !== "pendiente"} checked={seleccion.includes(f.id)} onChange={() => alternar(f.id)} sx={{ color: "#fff" }} />
+                        <Checkbox disabled={f.estado !== "pendiente"} checked={seleccion.includes(f.id)} onChange={() => alternar(f.id)} sx={darkCheckboxSx} />
                       </TableCell>
                       <TableCell sx={{ color: "#fff", borderColor: "rgba(255,255,255,0.08)" }}>
                         <Typography fontWeight={700}>{f.persona}</Typography>
@@ -160,8 +161,8 @@ export default function AutorizacionConstanciasPage() {
                         {f.autorizada_por && <Typography variant="caption" sx={{ display: "block", color: "#fff", opacity: 0.7 }}>por {f.autorizada_por}</Typography>}
                       </TableCell>
                       <TableCell sx={{ borderColor: "rgba(255,255,255,0.08)" }}>
-                        {f.estado === "pendiente" && <Button size="small" disabled={trabajando} onClick={() => autorizar([f.id])} sx={{ color: "#e7c77d" }}>Autorizar</Button>}
-                        {f.estado === "autorizada" && <Button size="small" disabled={trabajando} onClick={() => revocar(f.id)} sx={{ color: "#fca5a5" }}>Retirar</Button>}
+                        {f.estado === "pendiente" && <Button size="small" disabled={trabajando} onClick={() => autorizar([f.id])} sx={{ color: "#e7c77d", "&.Mui-disabled": { color: "rgba(255,255,255,0.45)" } }}>Autorizar</Button>}
+                        {f.estado === "autorizada" && <Button size="small" disabled={trabajando} onClick={() => revocar(f.id)} sx={{ color: "#fca5a5", "&.Mui-disabled": { color: "rgba(255,255,255,0.45)" } }}>Retirar</Button>}
                       </TableCell>
                     </TableRow>
                   );

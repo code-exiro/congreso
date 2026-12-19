@@ -413,7 +413,9 @@ class RegistrationWorkflowTests(APITestCase):
 
     def test_profile_supports_picture_upload_and_removal(self):
         import io
+        import tempfile
         from PIL import Image
+        from django.test import override_settings
 
         self.register()
         user = User.objects.get(email="irene@example.test")
@@ -425,34 +427,58 @@ class RegistrationWorkflowTests(APITestCase):
         level = AcademicLevel.objects.first()
         status_obj = AcademicStatus.objects.get(code="terminado")
 
-        buf = io.BytesIO()
-        Image.new("RGB", (4, 4), color=(16, 33, 56)).save(buf, format="PNG")
-        photo = SimpleUploadedFile("avatar.png", buf.getvalue(), content_type="image/png")
+        def make_png(name):
+            buf = io.BytesIO()
+            Image.new("RGB", (4, 4), color=(16, 33, 56)).save(buf, format="PNG")
+            return SimpleUploadedFile(name, buf.getvalue(), content_type="image/png")
 
-        upload_response = self.client.patch(
-            reverse("profile"),
-            {
-                "state": str(state.pk),
-                "institution": str(institution.pk),
-                "campus": str(campus.pk),
-                "academic_level": str(level.pk),
-                "academic_status": str(status_obj.pk),
-                "biography": "Semblanza de prueba para carga de foto.",
-                "profile_picture": photo,
-            },
-            format="multipart",
-        )
-        self.assertEqual(upload_response.status_code, 200, upload_response.data)
-        self.assertTrue(upload_response.data["is_complete"])
-        self.assertTrue(bool(upload_response.data["profile_picture"]))
+        with tempfile.TemporaryDirectory() as media_dir, override_settings(MEDIA_ROOT=media_dir):
+            with self.captureOnCommitCallbacks(execute=True):
+                upload_response = self.client.patch(
+                    reverse("profile"),
+                    {
+                        "state": str(state.pk),
+                        "institution": str(institution.pk),
+                        "campus": str(campus.pk),
+                        "academic_level": str(level.pk),
+                        "academic_status": str(status_obj.pk),
+                        "biography": "Semblanza de prueba para carga de foto.",
+                        "profile_picture": make_png("avatar1.png"),
+                    },
+                    format="multipart",
+                )
+            self.assertEqual(upload_response.status_code, 200, upload_response.data)
+            self.assertTrue(upload_response.data["is_complete"])
+            self.assertTrue(bool(upload_response.data["profile_picture"]))
+            user.profile.refresh_from_db()
+            first_file = user.profile.profile_picture.name
+            storage = user.profile.profile_picture.storage
+            self.assertTrue(storage.exists(first_file))
 
-        clear_response = self.client.patch(
-            reverse("profile"),
-            {"profile_picture": None},
-            format="json",
-        )
-        self.assertEqual(clear_response.status_code, 200, clear_response.data)
-        self.assertIsNone(clear_response.data["profile_picture"])
+            # Reemplazar por nueva foto: la anterior se elimina físicamente del almacenamiento.
+            with self.captureOnCommitCallbacks(execute=True):
+                replace_response = self.client.patch(
+                    reverse("profile"),
+                    {"profile_picture": make_png("avatar2.png")},
+                    format="multipart",
+                )
+            self.assertEqual(replace_response.status_code, 200, replace_response.data)
+            user.profile.refresh_from_db()
+            second_file = user.profile.profile_picture.name
+            self.assertNotEqual(first_file, second_file)
+            self.assertFalse(storage.exists(first_file))
+            self.assertTrue(storage.exists(second_file))
+
+            # Quitar la foto también elimina físicamente el archivo actual.
+            with self.captureOnCommitCallbacks(execute=True):
+                clear_response = self.client.patch(
+                    reverse("profile"),
+                    {"profile_picture": None},
+                    format="json",
+                )
+            self.assertEqual(clear_response.status_code, 200, clear_response.data)
+            self.assertIsNone(clear_response.data["profile_picture"])
+            self.assertFalse(storage.exists(second_file))
 
     def test_accepted_document_is_immutable_and_historical_rows_are_protected(self):
         self.register()

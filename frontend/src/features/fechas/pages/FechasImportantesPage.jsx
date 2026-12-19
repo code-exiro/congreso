@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Box, Button, Chip, CircularProgress, MenuItem, Paper, Snackbar, Stack, TextField, Typography } from "@mui/material";
 
+import { darkDisabledGoldSx, darkFieldSx, darkNeutralChipSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { getFechas, guardarFechas, mensajeError } from "../api/fechasApi";
 
@@ -15,14 +16,9 @@ const glassPaperSx = {
 const goldButtonSx = {
   bgcolor: "#e7c77d", color: "#102138", borderRadius: "10px", fontWeight: 800, textTransform: "none", boxShadow: "none",
   "&:hover": { bgcolor: "#f2d99c", boxShadow: "none" },
+  ...darkDisabledGoldSx,
 };
-const fieldSx = {
-  "& .MuiInputBase-root": { color: "#fff" },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.7)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.25)" },
-  "& .MuiSvgIcon-root": { color: "#fff" },
-  "& input::-webkit-calendar-picker-indicator": { filter: "invert(1)" },
-};
+const fieldSx = darkFieldSx;
 const ESTADOS = {
   sin_configurar: { label: "Sin configurar", color: "default" },
   proxima: { label: "Próxima", color: "info" },
@@ -111,7 +107,12 @@ export default function FechasImportantesPage() {
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
                     <Typography sx={{ fontWeight: 700 }}>{f.nombre}</Typography>
-                    <Chip size="small" label={ESTADOS[f.estado]?.label} color={ESTADOS[f.estado]?.color} />
+                    <Chip
+                      size="small"
+                      label={ESTADOS[f.estado]?.label}
+                      color={ESTADOS[f.estado]?.color === "default" ? undefined : ESTADOS[f.estado]?.color}
+                      sx={ESTADOS[f.estado]?.color === "default" ? darkNeutralChipSx : undefined}
+                    />
                   </Stack>
                   <Typography variant="caption" sx={{ opacity: 0.7 }}>{QUIEN[f.clave] || f.descripcion}</Typography>
                 </Box>

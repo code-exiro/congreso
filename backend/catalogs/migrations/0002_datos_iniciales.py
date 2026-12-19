@@ -1,7 +1,7 @@
-"""Datos iniciales de catalogs: países, estados, instituciones, campus, niveles, estatus, áreas y ladas.
+"""Datos iniciales de catálogos de usuario: países, estados, instituciones, campus, niveles, estatus, áreas, ladas, categorías de ticket y comités.
 
 Antes los cargaban varias migraciones de datos; al rehacer las migraciones desde cero
-se exportaron a catalogs/fixtures/datos_iniciales.json y se cargan aquí.
+se exportaron a catalogs/fixtures/catalogos_usuario.json y se cargan aquí.
 """
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from pathlib import Path
 from django.core.management.color import no_style
 from django.db import migrations, models
 
-ARCHIVO = Path(__file__).resolve().parent.parent / "fixtures" / "datos_iniciales.json"
+ARCHIVO = Path(__file__).resolve().parent.parent / "fixtures" / "catalogos_usuario.json"
 
 
 def cargar(apps, schema_editor):
@@ -42,6 +42,8 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("catalogs", "0001_initial"),
+        ("congreso", "0001_initial"),
+        ("soporte", "0001_initial"),
     ]
 
     operations = [

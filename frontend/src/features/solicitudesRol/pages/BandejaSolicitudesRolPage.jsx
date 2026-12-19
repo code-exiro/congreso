@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Box, Button, Chip, CircularProgress, MenuItem, Paper, Stack, TextField, Typography } from "@mui/material";
 
+import { darkDisabledGoldSx, darkDisabledOutlineSx, darkFieldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { mensajeError } from "../../solicitudes/api/solicitudesApi";
 import { getBandejaSolicitudesRol, resolverSolicitudRol } from "../api/solicitudesRolApi";
@@ -75,11 +76,11 @@ export default function BandejaSolicitudesRolPage() {
 
       <Paper elevation={0} sx={{ ...glassPaperSx, p: { xs: 2, md: 3 } }}>
         <Stack direction={{ xs: "column", md: "row" }} gap={2} sx={{ mb: 2 }}>
-          <TextField select size="small" label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} sx={{ minWidth: 200 }}>
+          <TextField select size="small" label="Estado" value={estado} onChange={(e) => setEstado(e.target.value)} sx={{ ...darkFieldSx, minWidth: 200 }}>
             <MenuItem value="">Todos</MenuItem>
             {Object.entries(ESTADO_SOLICITUD).map(([k, v]) => <MenuItem key={k} value={k}>{v.texto}</MenuItem>)}
           </TextField>
-          <TextField size="small" label="Buscar persona, correo o rol" value={q} onChange={(e) => setQ(e.target.value)} sx={{ flex: 1 }} />
+          <TextField size="small" label="Buscar persona, correo o rol" value={q} onChange={(e) => setQ(e.target.value)} sx={{ ...darkFieldSx, flex: 1 }} />
         </Stack>
 
         {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>{error}</Alert>}
@@ -115,10 +116,11 @@ export default function BandejaSolicitudesRolPage() {
                   {s.estado === "pendiente" && (
                     <Stack direction={{ xs: "column", md: "row" }} gap={1.5} sx={{ mt: 2 }} alignItems={{ md: "center" }}>
                       <TextField size="small" label="Comentario (opcional)" value={comentarios[s.id] || ""}
-                        onChange={(ev) => setComentarios((c) => ({ ...c, [s.id]: ev.target.value.slice(0, 500) }))} sx={{ flex: 1 }} />
+                        onChange={(ev) => setComentarios((c) => ({ ...c, [s.id]: ev.target.value.slice(0, 500) }))} sx={{ ...darkFieldSx, flex: 1 }} />
                       <Button variant="contained" disabled={trabajando === s.id} onClick={() => resolver(s, "aprobar")}
-                        sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" } }}>Aceptar</Button>
-                      <Button variant="outlined" color="error" disabled={trabajando === s.id} onClick={() => resolver(s, "rechazar")}>Rechazar</Button>
+                        sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" }, ...darkDisabledGoldSx }}>Aceptar</Button>
+                      <Button variant="outlined" color="error" disabled={trabajando === s.id} onClick={() => resolver(s, "rechazar")}
+                        sx={{ color: "#fca5a5", borderColor: "rgba(252,165,165,0.55)", "&:hover": { borderColor: "#fca5a5", bgcolor: "rgba(248,113,113,0.12)" }, ...darkDisabledOutlineSx }}>Rechazar</Button>
                     </Stack>
                   )}
                 </Box>

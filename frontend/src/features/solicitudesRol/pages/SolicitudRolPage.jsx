@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Typography } from "@mui/material";
 
+import { darkDisabledGoldSx, darkFieldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { mensajeError } from "../../solicitudes/api/solicitudesApi";
 import { crearSolicitudRol, getMisSolicitudesRol, retirarSolicitudRol } from "../api/solicitudesRolApi";
@@ -126,11 +127,11 @@ export default function SolicitudRolPage() {
               fullWidth multiline minRows={2} label="Motivo (opcional)" value={motivo}
               onChange={(e) => setMotivo(e.target.value.slice(0, 500))}
               helperText={`${motivo.length}/500`}
-              sx={{ "& .MuiInputBase-root, & label, & .MuiFormHelperText-root": { color: "#fff" } }}
+              sx={darkFieldSx}
             />
             <Stack direction="row" gap={1.5} sx={{ mt: 2 }}>
               <Button variant="contained" disabled={enviando} onClick={enviar}
-                sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" } }}>
+                sx={{ bgcolor: "#e7c77d", color: "#10233f", fontWeight: 800, "&:hover": { bgcolor: "#f0d78f" }, ...darkDisabledGoldSx }}>
                 Enviar solicitud
               </Button>
               <Button onClick={() => { setElegido(null); setMotivo(""); }} sx={{ color: "#cbd5e1" }}>Cancelar</Button>

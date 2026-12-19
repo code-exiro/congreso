@@ -16,6 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 
+import { darkFieldSx, solidDisabledGoldSx } from "../../../shared/styles/darkGlassStyles";
 import { useAuth } from "../../auth/context/AuthContext";
 import { cargarArchivo, dictaminarPago, getValidacion, mensajeError } from "../api/pagosApi";
 import { COLOR_ESTADO } from "./MisPagosPage";
@@ -37,14 +38,12 @@ const goldButtonSx = {
   textTransform: "none",
   boxShadow: "none",
   "&:hover": { bgcolor: "#f2d99c", boxShadow: "none" },
+  ...solidDisabledGoldSx,
 };
 
 const fieldSx = {
   minWidth: 200,
-  "& .MuiInputBase-root": { color: "#fff" },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.7)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.25)" },
-  "& .MuiSvgIcon-root": { color: "#fff" },
+  ...darkFieldSx,
 };
 
 const ESTADOS = [
