@@ -26,6 +26,7 @@ class Congreso(models.Model):
     nombre_congreso = models.CharField(max_length=200, db_column="nombre_congreso", verbose_name="nombre del congreso")
     edicion_congreso = models.PositiveIntegerField(validators=[MinValueValidator(1)], db_column="edicion_congreso", verbose_name="edición")
     modalidad_congreso = models.CharField(max_length=10, choices=Modalidad.choices, db_column="modalidad_congreso", verbose_name="modalidad")
+    es_vigente = models.BooleanField(default=False, db_column="es_vigente", verbose_name="edición vigente para la landing")
     correo_congreso = models.EmailField(max_length=254, db_column="correo_congreso", verbose_name="correo del congreso")
     # BORRADOR: el diccionario pide guardarla; conviene cifrarla o moverla al .env.
     contrasena_aplicacion = models.CharField(max_length=255, db_column="contrasenia_aplicacion", verbose_name="contraseña de aplicación")
@@ -74,7 +75,8 @@ class Pagina(models.Model):
     imagen_login = models.ImageField(upload_to="congreso/pagina/", null=True, blank=True, validators=IMG_2MB, db_column="imagen_login", verbose_name="imagen de inicio de sesión")
     imagen_contrasena = models.ImageField(upload_to="congreso/pagina/", null=True, blank=True, validators=IMG_2MB, db_column="imagen_contrasenia", verbose_name="imagen de recuperar contraseña")
     imagen_crear_cuenta = models.ImageField(upload_to="congreso/pagina/", null=True, blank=True, validators=IMG_2MB, db_column="imagen_crear_cuenta", verbose_name="imagen de crear cuenta")
-    programa = models.FileField(upload_to="congreso/pagina/", null=True, blank=True, validators=[extensions("pdf"), max_size_mb(5)], db_column="programa", verbose_name="programa")
+    programa = models.FileField(upload_to="congreso/pagina/", null=True, blank=True, validators=[extensions("pdf"), max_size_mb(5)], db_column="programa", verbose_name="programa general PDF")
+    programa_vista_previa = models.ImageField(upload_to="congreso/pagina/", null=True, blank=True, validators=IMG_2MB, db_column="programa_vista_previa", verbose_name="vista previa del programa")
     # Contenido editable de la landing (textos, fechas, enlaces y URLs de archivos). Se hereda al crear un congreso nuevo.
     contenido = models.JSONField(default=dict, blank=True, db_column="contenido", verbose_name="contenido de la landing")
 
@@ -128,6 +130,7 @@ class CongresoPatrocinador(models.Model):
     pk = models.CompositePrimaryKey("congreso_id", "patrocinador_id")
     congreso = models.ForeignKey(Congreso, on_delete=models.CASCADE, related_name="patrocinadores", db_column="id_congreso", verbose_name="congreso")
     patrocinador = models.ForeignKey(Patrocinador, on_delete=models.PROTECT, related_name="congresos", db_column="id_patrocinador", verbose_name="patrocinador")
+    activo = models.BooleanField(default=True, db_column="activo_en_congreso", verbose_name="activo en este congreso")
 
     def __str__(self):
         return f"{self.congreso} - {self.patrocinador}"

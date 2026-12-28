@@ -91,7 +91,12 @@ class PagosTests(TestCase):
         self.assertEqual(r.json()["estado"], "revision")
         self.assertEqual(self.enviar().status_code, 409)  # ya está en revisión
         pid = r.json()["id"]
-        self.assertEqual(self.c.get(f"/api/pagos/mis-pagos/{pid}/comprobante/").status_code, 200)
+        respuesta_comprobante = self.c.get(f"/api/pagos/mis-pagos/{pid}/comprobante/")
+
+        self.assertEqual(respuesta_comprobante.status_code, 200)
+
+        # Cierra el archivo sin response.close(), que dispara request_finished en el cliente de pruebas.
+        respuesta_comprobante._resource_closers[0]()
         # el encargado lo rechaza (exige motivo) y la ponente reenvía
         self.c.force_authenticate(self.adm)
         lista = self.c.get("/api/pagos/validacion/").json()["resultados"]

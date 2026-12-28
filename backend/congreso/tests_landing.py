@@ -116,7 +116,7 @@ class ConectarDatosCongresoTests(TestCase):
 
         c = Pagina.objects.get(congreso=nuevo).contenido
         self.assertEqual(c["colorPrimario"], "#111111")               # lo heredado se conserva
-        self.assertEqual(c["convocatoria"]["title"], "Título editado")  # y lo editable también
+        self.assertEqual(c["convocatoria"]["title"], nuevo.nombre_congreso)  # el título proviene del registro del congreso
         self.assertEqual(c["convocatoria"]["edition"], "22°")
         self.assertEqual(c["convocatoria"]["modality"], "Híbrido")
         self.assertEqual(c["convocatoria"]["venue"], "FES Cuautitlán, UNAM")
@@ -124,12 +124,12 @@ class ConectarDatosCongresoTests(TestCase):
         # el congreso anterior no se modifica
         self.assertEqual(Pagina.objects.get(congreso=previo).contenido["convocatoria"]["edition"], "21°")
 
-    def test_sin_fecha_de_realizacion_conserva_el_periodo_anterior(self):
+    def test_sin_fecha_de_realizacion_deja_el_periodo_en_blanco(self):
         from .landing import conectar_datos_congreso
         cg = congreso(5)
         Pagina.objects.create(congreso=cg, contenido={"convocatoria": {"period": "viejo"}})
         conectar_datos_congreso(cg)
-        self.assertEqual(Pagina.objects.get(congreso=cg).contenido["convocatoria"]["period"], "viejo")
+        self.assertEqual(Pagina.objects.get(congreso=cg).contenido["convocatoria"]["period"], "")
 
 
 class BorrarCongresoTests(TestCase):

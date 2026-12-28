@@ -31,5 +31,5 @@ class PaginaSerializer(serializers.ModelSerializer):
         model = Pagina
         fields = [
             "color_banner", "cartel", "banner", "logo_congreso", "logo_departamento",
-            "imagen_login", "imagen_contrasena", "imagen_crear_cuenta", "programa",
+            "imagen_login", "imagen_contrasena", "imagen_crear_cuenta", "programa", "programa_vista_previa",
         ]

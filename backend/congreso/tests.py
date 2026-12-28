@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 from django.test import TestCase
 
-from .models import Actividad, ConceptoCuota, Congreso, CongresoActividad, FechaImportante, Patrocinador, TipoPatrocinador
+from .models import Actividad, ConceptoCuota, Congreso, CongresoActividad, CongresoPatrocinador, FechaImportante, Patrocinador, TipoPatrocinador
 
 User = get_user_model()
 
@@ -19,8 +19,14 @@ class CrearCongresoTests(TestCase):
         cls.pat = Patrocinador.objects.create(nombre="FESC", tipo=TipoPatrocinador.objects.create(nombre="institucion"))
 
     def datos(self, **extra):
+        import base64
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        # Imagen JPEG 1x1 válida para las pruebas del ImageField.
+        preview = base64.b64decode("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdAB//2Q==")
         return {
             "nombre_congreso": "CONING", "edicion_congreso": "21", "modalidad_congreso": "Híbrida",
+            "programa": SimpleUploadedFile("programa.pdf", b"%PDF-1.4\nPrograma de prueba"),
+            "programa_vista_previa": SimpleUploadedFile("programa.jpg", preview, content_type="image/jpeg"),
             "ubicacion_sede": "FES", "contacto_correo": "c@x.com", "contacto_telefono": "5512345678",
             "correo_congreso": "k@x.com", "contraseña_aplicacion": "abc", "color_banner": "#002B49",
             "fechas": json.dumps([{"id_fecha": self.fecha.pk, "fecha_inicio": "2026-08-01", "fecha_fin": "2026-08-15"}]),
@@ -62,11 +68,36 @@ class CrearCongresoTests(TestCase):
         self.assertEqual(r.status_code, 201, r.content)
         cg = Congreso.objects.get()
         self.assertEqual(cg.modalidad_congreso, "Híbrido")
+        self.assertTrue(cg.es_vigente)
         self.assertTrue(CongresoActividad.objects.filter(congreso=cg, actividad=self.act, activa=True).exists())
         self.assertEqual(cg.cuotas.count(), 1)
         r = c.post("/api/congresos/crear/", self.datos(), format="multipart")
         self.assertEqual(r.status_code, 400)
         self.assertIn("Ya existe", r.json()["detail"])
+
+    def test_crear_congreso_con_concepto_de_cuota_personalizado(self):
+        c = APIClient(); c.force_authenticate(self.admin)
+        cuotas = json.dumps([{"nuevo_concepto": "Cuota especial de taller", "importe": "850"}])
+        r = c.post("/api/congresos/crear/", self.datos(cuotas=cuotas), format="multipart")
+        self.assertEqual(r.status_code, 201, r.content)
+
+        concepto = ConceptoCuota.objects.get(nombre="Cuota especial de taller")
+        congreso = Congreso.objects.get()
+        cuota = congreso.cuotas.get(concepto=concepto)
+        self.assertEqual(str(cuota.monto), "850.00")
+
+    def test_concepto_personalizado_reutiliza_catalogo_sin_duplicar_por_mayusculas(self):
+        c = APIClient(); c.force_authenticate(self.admin)
+        primera = json.dumps([{"nuevo_concepto": "Cuota especial", "importe": "850"}])
+        segunda = json.dumps([{"nuevo_concepto": "CUOTA ESPECIAL", "importe": "900"}])
+
+        r1 = c.post("/api/congresos/crear/", self.datos(cuotas=primera), format="multipart")
+        self.assertEqual(r1.status_code, 201, r1.content)
+        r2 = c.post("/api/congresos/crear/", self.datos(edicion_congreso="22", cuotas=segunda), format="multipart")
+        self.assertEqual(r2.status_code, 201, r2.content)
+
+        self.assertEqual(ConceptoCuota.objects.filter(nombre__iexact="Cuota especial").count(), 1)
+        self.assertEqual(Congreso.objects.get(edicion_congreso=22).cuotas.count(), 1)
 
 
 class LimitesTests(TestCase):
@@ -187,3 +218,33 @@ class FechasImportantesTests(TestCase):
         self.assertEqual(r.status_code, 400)
         self.assertIn("debe empezar después", r.json()["detail"])
         self.assertEqual(self.congreso.fechas_importantes.count(), 0)
+
+
+class EliminarPatrocinadorTests(TestCase):
+    def test_eliminar_patrocinador_quita_relaciones_de_todas_las_ediciones(self):
+        admin = User.objects.create_superuser(email="sponsors-admin@example.com", password="x12345678")
+        tipo, _ = TipoPatrocinador.objects.get_or_create(nombre="Institucional")
+        patrocinador = Patrocinador.objects.create(
+            nombre="Patrocinador eliminable",
+            tipo=tipo
+        )
+        congreso_a = Congreso.objects.create(
+            nombre_congreso="CONING", edicion_congreso=101, modalidad_congreso="Presencial",
+            correo_congreso="coning@example.com", contrasena_aplicacion="x",
+            contacto_correo="contacto@example.com", contacto_telefono="5512345678",
+        )
+        congreso_b = Congreso.objects.create(
+            nombre_congreso="CONING", edicion_congreso=102, modalidad_congreso="Presencial",
+            correo_congreso="coning@example.com", contrasena_aplicacion="x",
+            contacto_correo="contacto@example.com", contacto_telefono="5512345678",
+        )
+        CongresoPatrocinador.objects.create(congreso=congreso_a, patrocinador=patrocinador)
+        CongresoPatrocinador.objects.create(congreso=congreso_b, patrocinador=patrocinador)
+
+        client = APIClient()
+        client.force_authenticate(admin)
+        response = client.delete(f"/api/patrocinadores/{patrocinador.pk}/")
+
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertFalse(Patrocinador.objects.filter(pk=patrocinador.pk).exists())
+        self.assertFalse(CongresoPatrocinador.objects.filter(patrocinador_id=patrocinador.pk).exists())

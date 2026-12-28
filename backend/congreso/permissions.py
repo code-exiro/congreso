@@ -7,7 +7,7 @@ PRIVILEGIOS_CREAR = {PRIVILEGIO_CREAR_CONGRESO, "crear_congreso"}
 
 
 class PuedeGestionarCongresos(BasePermission):
-    """Superusuario o usuario con el privilegio 'congresos.crear' (BORRADOR: falta darlo de alta en el catálogo de privilegios)."""
+    """Superusuario o usuario con privilegio de administración de congresos."""
 
     message = "No tienes permiso para registrar congresos."
 

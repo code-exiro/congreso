@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/context/AuthContext'
 import apiClient from '../../../shared/api/apiClient'
 import './landing.css'
@@ -13,15 +13,6 @@ const NAV = [
   ['historicos', 'Publicaciones'],
   ['contacto', 'Contacto'],
   ['patrocinadores', 'Patrocinadores'],
-]
-
-const INITIAL_TIMELINE = [
-  { id: 1, startDate: '2026-08-31', endDate: '2026-08-31', title: 'Inauguración del congreso', color: '#e2c275' },
-  { id: 2, startDate: '2026-08-31', endDate: '2026-09-15', title: 'Recepción de resúmenes, carteles y/o talleres', color: '#2563eb' },
-  { id: 3, startDate: '2026-09-01', endDate: '2026-09-04', title: 'Desarrollo de ponencias', color: '#059669' },
-  { id: 4, startDate: '2026-09-10', endDate: '2026-09-18', title: 'Evaluación de los resúmenes', color: '#d97706' },
-  { id: 5, startDate: '2026-09-22', endDate: '2026-09-22', title: 'Resultados de evaluaciones', color: '#7c3aed' },
-  { id: 6, startDate: '2026-09-04', endDate: '2026-09-04', title: 'Cierre del congreso', color: '#dc2626' },
 ]
 
 const TOPICS = [
@@ -145,15 +136,6 @@ const THEMATIC_AREAS = TOPICS.map((topic, i) => ({
   fullDesc: `Este eje temático reúne trabajos de investigación, desarrollo tecnológico, modelado, simulación y aplicaciones industriales vinculadas con ${topic.toLowerCase()}, promoviendo soluciones innovadoras y sustentables para los retos actuales de la ingeniería.`,
 }))
 
-const INITIAL_DOCS = [
-  { id: 1, category: 'oficial', title: 'Convocatoria oficial 21° Congreso', url: '#' },
-  { id: 2, category: 'oficial', title: 'Guía de autores', url: '#' },
-  { id: 3, category: 'oficial', title: 'Requisitos de prototipos e IA', url: '#' },
-  { id: 4, category: 'oficial', title: 'Cartelera del congreso', url: '#' },
-  { id: 5, category: 'plantilla', title: 'Plantilla oficial de extensos', url: '#' },
-  { id: 6, category: 'plantilla', title: 'Plantilla de videoponencia', url: '#' },
-]
-
 const INITIAL_VIDEOS = [
   { id: 1, title: 'Conferencia Magistral 2025: La IA en la Industria Moderna', img: '/images/poster.png', link: '#' },
   { id: 2, title: 'Panel de Expertos: Retos en Energías Renovables', img: '/images/banner.png', link: '#' },
@@ -172,16 +154,6 @@ const INITIAL_HISTORICOS = [
   { id: 7, title: 'Memorias del Congreso - Edición 7', tag: 'Año 7, No. 7', img: '/images/revista7.png', link: 'https://virtual.cuautitlan.unam.mx/CongresoCiTec/Memorias_Congreso/Anio7_No7/Inicio.pdf' },
   { id: 8, title: 'Memorias del Congreso - Edición 8', tag: 'Año 8, No. 8', img: '/images/revista8.png', link: 'https://virtual.cuautitlan.unam.mx/CongresoCiTec/Memorias_Congreso/Anio8_No8/Revista_N8.pdf' },
   { id: 9, title: 'Memorias del Congreso - Edición 9', tag: 'Año 9, No. 9', img: '/images/revista9.png', link: 'https://virtual.cuautitlan.unam.mx/CongresoCiTec/Memorias_Congreso/Anio9_No9/Revista_N9.pdf' },
-]
-
-const INITIAL_SPONSORS = [
-  { id: 1, name: 'ECC_2', src: '/images/ECC_2.png' },
-  { id: 2, name: 'GECKO', src: '/images/GECKO.png' },
-  { id: 3, name: 'PAPIME_2', src: '/images/PAPIME_2.png' },
-  { id: 4, name: 'DGTIC', src: '/images/DGTIC.png' },
-  { id: 5, name: 'PAPIME', src: '/images/PAPIME.png' },
-  { id: 6, name: 'FES', src: '/images/FES.png' },
-  { id: 7, name: 'ECC', src: '/images/ECC.png' },
 ]
 
 function go(id) {
@@ -330,19 +302,9 @@ function Calendar({ events, month, onMonthChange }) {
 }
 
 export default function App() {
-  const navigate = useNavigate()
   const { isAuthenticated, user } = useAuth()
   const puedeEditar = isAuthenticated && (user?.privileges ?? []).includes('diseño_pagina')
   const [open, setOpen] = useState(false)
-
-  const handleGoToProfile = () => {
-    setOpen(false)
-    if (isAuthenticated) {
-      navigate('/perfil')
-    } else {
-      navigate('/login', { state: { from: { pathname: '/perfil' } } })
-    }
-  }
   const [com, setCom] = useState(0)
   const [popup, setPopup] = useState(null) // Modal de conferencias magistrales
   const [infoModal, setInfoModal] = useState(null) // Modal de tipos de actividad / áreas temáticas
@@ -351,49 +313,26 @@ export default function App() {
   const [guardado, setGuardado] = useState('')
   const [primaryColor, setPrimaryColor] = useState('#151b29')
   const [secondaryColor, setSecondaryColor] = useState('#e2c275')
-  const [headerScrolled, setHeaderScrolled] = useState(false)
-  const [headerHidden, setHeaderHidden] = useState(false)
-  const lastScrollY = useRef(0)
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY || window.pageYOffset || 0
-      if (y <= 40) {
-        setHeaderScrolled(false)
-        setHeaderHidden(false)
-      } else {
-        setHeaderScrolled(true)
-        if (y > 140 && y > lastScrollY.current + 8) {
-          setHeaderHidden(true)
-        } else if (y < lastScrollY.current - 8) {
-          setHeaderHidden(false)
-        }
-      }
-      lastScrollY.current = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const isHeaderHidden = headerHidden && !open && !adminEnabled
 
   // Estado editable de Convocatoria
   const [convocatoria, setConvocatoria] = useState({
-    edition: '21°',
-    title: 'Congreso Científico y Tecnológico de las Carreras de Ingeniería',
-    description: 'Ingeniería Mecánica Eléctrica, Industrial y Telecomunicaciones, Sistemas y Electrónica. Un encuentro para compartir investigación, proyectos y tecnología.',
-    period: 'del 31 de agosto al 4 de septiembre de 2026.',
-    registrationDate: 'Hasta el 15 de agosto de 2026',
-    venue: 'FES Cuautitlán, Campo Cuatro — Unidad de Seminarios',
-    modality: 'Presencial',
+    edition: '',
+    title: '',
+    description: '',
+    period: '',
+    registrationDate: '',
+    venue: '',
+    modality: '',
   })
 
-  const [bannerImage, setBannerImage] = useState('/images/banner.png')
-  const [posterImage, setPosterImage] = useState('/images/poster.jpeg')
-  const [programImage, setProgramImage] = useState('/images/programaGeneral.png')
+  const [bannerImage, setBannerImage] = useState('')
+  const [posterImage, setPosterImage] = useState('')
+  const [programImage, setProgramImage] = useState('')
+  const [programPdf, setProgramPdf] = useState('')
+  const [congresoId, setCongresoId] = useState(null)
 
   // Estado de Fechas y Plazos Importantes (inicio, fin, color)
-  const [timeline, setTimeline] = useState(INITIAL_TIMELINE)
+  const [timeline, setTimeline] = useState([])
   // Fechas importantes del proceso (se crean con el congreso): vienen del servidor, no se editan aquí.
   const [fechasProceso, setFechasProceso] = useState([])
   // Archivos que se subieron al crear el congreso (convocatoria, aviso de privacidad, plantillas…): vienen del servidor.
@@ -403,7 +342,7 @@ export default function App() {
   const [editingEventId, setEditingEventId] = useState(null)
 
   // Estado de Documentos Oficiales y Plantillas (PDFs)
-  const [docs, setDocs] = useState(INITIAL_DOCS)
+  const [docs, setDocs] = useState([])
   const [docForm, setDocForm] = useState({ title: '', category: 'oficial', url: '', fileName: '' })
   const [editingDocId, setEditingDocId] = useState(null)
 
@@ -419,37 +358,40 @@ export default function App() {
 
   // Estado de Contacto
   const [contactInfo, setContactInfo] = useState({
-    institution: 'Facultad de Estudios Superiores Cuautitlán, Campo 4',
-    address: 'Carretera Cuautitlán–Teoloyucan Km. 2.5',
-    email: '21congresoingenierias@fes.cuautitlan.unam.mx',
-    mapQuery: 'FES Cuautitlán Campo 4 UNAM',
+    institution: '',
+    address: '',
+    email: '',
+    mapQuery: '',
   })
 
   // Estado de Patrocinadores
-  const [sponsors, setSponsors] = useState(INITIAL_SPONSORS)
-  const [newSponsor, setNewSponsor] = useState({ name: '', src: '' })
+  const [sponsors, setSponsors] = useState([])
+  const [newSponsor, setNewSponsor] = useState({ name: '', tipo: 'Institucional', logo: null })
 
   // Carga el contenido guardado de la landing (si existe).
   useEffect(() => {
     apiClient.get('/landing/').then(({ data }) => {
       const c = data?.contenido || {}
-      if (c.primaryColor) setPrimaryColor(c.primaryColor)
+      setCongresoId(data?.congreso?.id || null)
+      if (data?.color_banner || c.primaryColor) setPrimaryColor(data.color_banner || c.primaryColor)
       if (c.secondaryColor) setSecondaryColor(c.secondaryColor)
       if (c.convocatoria) setConvocatoria((previo) => ({ ...previo, ...c.convocatoria }))
-      if (c.bannerImage) setBannerImage(c.bannerImage)
-      if (c.posterImage) setPosterImage(c.posterImage)
-      if (c.programImage) setProgramImage(c.programImage)
-      if (c.timeline) setTimeline(c.timeline)
-      if (Array.isArray(data?.documentos_congreso)) setDocsCongreso(data.documentos_congreso)
+      setBannerImage(data?.imagenes_landing?.banner || c.bannerImage || '')
+      setPosterImage(data?.imagenes_landing?.cartel || c.posterImage || '')
+      setProgramImage(data?.programa_vista_previa || '')
+      setProgramPdf(data?.programa_pdf || '')
       if (Array.isArray(data?.fechas_proceso)) {
         setFechasProceso(data.fechas_proceso)
+        if (Array.isArray(c.timeline)) setTimeline(c.timeline)
+        else setTimeline([])
         if (data.fechas_proceso[0]) setCalendarMonth(data.fechas_proceso[0].startDate.slice(0, 7))
       }
+      if (Array.isArray(data?.documentos_congreso)) setDocsCongreso(data.documentos_congreso)
       if (c.docs) setDocs(c.docs)
       if (c.videos) setVideos(c.videos)
       if (c.historicos) setHistoricos(c.historicos)
       if (c.contactInfo) setContactInfo(c.contactInfo)
-      if (c.sponsors) setSponsors(c.sponsors)
+      setSponsors(Array.isArray(data?.patrocinadores) ? data.patrocinadores : [])
     }).catch(() => {})
   }, [])
 
@@ -459,7 +401,7 @@ export default function App() {
       await apiClient.put('/landing/', {
         contenido: {
           primaryColor, secondaryColor, convocatoria, bannerImage, posterImage, programImage,
-          timeline, docs, videos, historicos, contactInfo, sponsors,
+          timeline, docs, videos, historicos, contactInfo,
         },
       }, { headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` } })
       setGuardado('Cambios guardados')
@@ -595,16 +537,73 @@ export default function App() {
     setPubForm({ title: pub.title, tag: pub.tag, img: pub.img, link: pub.link, fileName: '' })
   }
 
-  // --- Handlers de Patrocinadores ---
+  // --- Patrocinadores persistidos en la base de datos ---
   const updateSponsor = (id, updates) => {
     setSponsors((current) => current.map((sponsor) => (sponsor.id === id ? { ...sponsor, ...updates } : sponsor)))
   }
 
-  const addSponsor = (event) => {
+  const saveSponsor = async (sponsor) => {
+    const body = new FormData()
+    body.append('nombre', sponsor.name || '')
+    body.append('tipo', sponsor.tipo || 'General')
+    if (sponsor.logoFile) body.append('logo', sponsor.logoFile)
+    try {
+      const { data } = await apiClient.patch(`/patrocinadores/${sponsor.id}/`, body, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` },
+      })
+      updateSponsor(sponsor.id, { name: data.nombre, tipo: data.tipo, src: data.logo, logoFile: null })
+      setGuardado('Patrocinador actualizado')
+    } catch (error) {
+      setGuardado(error?.response?.data?.detail || 'No se pudo actualizar el patrocinador')
+    }
+  }
+
+  const toggleSponsor = async (sponsor) => {
+    try {
+      const { data } = await apiClient.patch(`/landing/patrocinadores/${sponsor.id}/`, { activo: !sponsor.activo }, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` },
+      })
+      updateSponsor(sponsor.id, { activo: data.activo })
+    } catch (error) {
+      setGuardado(error?.response?.data?.detail || 'No se pudo cambiar el estado del patrocinador')
+    }
+  }
+
+  const deleteSponsor = async (sponsor) => {
+    const confirmar = window.confirm(
+      `¿Eliminar permanentemente a "${sponsor.name}"? También se quitará de todas las ediciones del congreso. Esta acción no se puede deshacer.`,
+    )
+    if (!confirmar) return
+
+    try {
+      await apiClient.delete(`/patrocinadores/${sponsor.id}/`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` },
+      })
+      setSponsors((current) => current.filter((item) => item.id !== sponsor.id))
+      setGuardado(`El patrocinador "${sponsor.name}" se eliminó permanentemente.`)
+    } catch (error) {
+      setGuardado(error?.response?.data?.detail || 'No se pudo eliminar el patrocinador')
+    }
+  }
+
+  const addSponsor = async (event) => {
     event.preventDefault()
-    if (!newSponsor.name.trim() || !newSponsor.src) return
-    setSponsors((current) => [...current, { id: Date.now(), name: newSponsor.name.trim(), src: newSponsor.src }])
-    setNewSponsor({ name: '', src: '' })
+    if (!newSponsor.name.trim()) return
+    const body = new FormData()
+    body.append('nombre', newSponsor.name.trim())
+    body.append('tipo', newSponsor.tipo || 'Institucional')
+    if (newSponsor.logo) body.append('logo', newSponsor.logo)
+    if (congresoId) body.append('congreso_id', String(congresoId))
+    try {
+      const { data } = await apiClient.post('/patrocinadores/', body, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` },
+      })
+      setSponsors((current) => [...current, { id: data.id, name: data.nombre, src: data.logo, activo: true, tipo: data.tipo }])
+      setNewSponsor({ name: '', tipo: 'Institucional', logo: null })
+      setGuardado('Patrocinador agregado a la base de datos y a esta edición')
+    } catch (error) {
+      setGuardado(error?.response?.data?.detail || 'No se pudo crear el patrocinador')
+    }
   }
 
   const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
@@ -629,7 +628,7 @@ export default function App() {
         '--gold': secondaryColor,
       }}
     >
-      <header className={`hdr ${headerScrolled ? 'hdr--scrolled' : ''} ${isHeaderHidden ? 'hdr--hidden' : ''}`}>
+      <header className="hdr">
         <button className="logo" onClick={() => nav('convocatoria')}>
           <img src="/images/logo_congreso.jpeg" alt="Logo CONING" className="crest-img" />
           <span><b>CONING</b><small>Sistema del Congreso de Ingenierías</small></span>
@@ -676,20 +675,6 @@ export default function App() {
               {guardado && <span>{guardado}</span>}
             </div>
           )}
-          {isAuthenticated && (
-          <button
-            type="button"
-            onClick={handleGoToProfile}
-            style={{
-              border: '1px solid var(--gold)',
-              color: 'var(--gold)',
-              fontWeight: 600,
-              marginLeft: '6px',
-            }}
-          >
-            Mi Perfil
-          </button>
-          )}
           {isAuthenticated ? (
             <Link to="/" className="cta">Ir al panel</Link>
           ) : (
@@ -723,7 +708,7 @@ export default function App() {
                 <li><small>Modalidad</small>{convocatoria.modality}</li>
               </ul>
               <div className="btns">
-                <button className="gold" onClick={() => window.open('https://drive.google.com/file/d/102ty8mj66WZt_9K38OAIrLCboKtBrAdU/view?usp=drive_link', '_blank', 'noopener,noreferrer')}>Ver programa →</button>
+                <button className="gold" disabled={!programPdf} onClick={() => programPdf && window.open(programPdf, '_blank', 'noopener,noreferrer')}>Ver programa →</button>
                 <button className="ghost" onClick={() => nav('organizacion')}>Más información ↓</button>
               </div>
 
@@ -798,7 +783,7 @@ export default function App() {
                 className="poster-image"
                 onChange={setPosterImage}
               />
-              <a className="gold dl" href={posterImage} download="poster-convocatoria">Descargar póster</a>
+              {posterImage && <a className="gold dl" href={posterImage} download="poster-convocatoria">Descargar póster</a>}
             </figure>
           </div>
         </div>
@@ -917,11 +902,12 @@ export default function App() {
               src={programImage}
               alt="Programa general"
               label="Cambiar programa general"
-              enabled={adminEnabled}
+              enabled={false}
               imageClassName="banner"
               onChange={setProgramImage}
             />
           </div>
+          {programPdf && <a className="gold dl" href={programPdf} target="_blank" rel="noreferrer">Abrir programa general completo (PDF) →</a>}
         </div>
       </section>
 
@@ -1344,45 +1330,72 @@ export default function App() {
           <span className="eyebrow">Patrocinadores</span>
           <h2>Quienes hacen posible el congreso</h2>
         </div>
-        <div className="marquee">
-          <div className="track">
-            {[...sponsors, ...sponsors].map((sponsor, index) => (
-              <div className="sponsor-slide" key={`${sponsor.id}-${index}`} aria-hidden={index >= sponsors.length}>
-                <img src={sponsor.src} alt={index >= sponsors.length ? '' : sponsor.name} />
-              </div>
-            ))}
+        {sponsors.some((sponsor) => sponsor.activo) ? (
+          <div className="marquee" aria-label="Patrocinadores del congreso">
+            <div className="track">
+              {(() => {
+                const visibles = sponsors.filter((sponsor) => sponsor.activo)
+                return [0, 1].map((grupo) => (
+                  <div className="sponsor-set" key={`sponsor-set-${grupo}`} aria-hidden={grupo === 1}>
+                    {visibles.map((sponsor) => (
+                      <div className="sponsor-slide" key={`${grupo}-${sponsor.id}`}>
+                        {sponsor.src ? (
+                          <>
+                            <img
+                              src={sponsor.src}
+                              alt={grupo === 1 ? '' : sponsor.name}
+                              loading="eager"
+                              decoding="async"
+                              onError={(event) => {
+                                event.currentTarget.hidden = true
+                                const fallback = event.currentTarget.nextElementSibling
+                                if (fallback) fallback.hidden = false
+                              }}
+                            />
+                            <span className="sponsor-fallback" hidden>{sponsor.name || 'Patrocinador'}</span>
+                          </>
+                        ) : (
+                          <span className="sponsor-fallback">{sponsor.name || 'Patrocinador'}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ))
+              })()}
+            </div>
           </div>
-        </div>
+        ) : <div className="wrap"><p>Los patrocinadores de esta edición se publicarán próximamente.</p></div>}
         {adminEnabled && (
           <div className="wrap sponsor-admin">
             <h3>Administrar patrocinadores</h3>
-            <p>Agrega, cambia o elimina cada imagen de forma independiente.</p>
+            <p>Los cambios se guardan en la base de datos. Puedes editar nombre y logotipo, desactivar un patrocinador solo para esta edición o eliminarlo permanentemente de todas las ediciones.</p>
             <div className="sponsor-list">
               {sponsors.map((sponsor) => (
-                <article className="sponsor-admin-card" key={sponsor.id}>
-                  <ImagePicker
-                    src={sponsor.src}
-                    alt={`Logotipo de ${sponsor.name}`}
-                    label="Cambiar imagen"
-                    enabled
-                    className="sponsor-image"
-                    onChange={(src) => updateSponsor(sponsor.id, { src })}
-                  />
+                <article className={`sponsor-admin-card ${sponsor.activo ? '' : 'sponsor-disabled'}`} key={sponsor.id}>
+                  {sponsor.src && <img className="sponsor-image-preview" src={sponsor.src} alt={`Logotipo de ${sponsor.name}`} />}
                   <label>
                     Nombre
-                    <input
-                      type="text"
-                      value={sponsor.name}
-                      onChange={(event) => updateSponsor(sponsor.id, { name: event.target.value })}
-                    />
+                    <input type="text" value={sponsor.name} onChange={(event) => updateSponsor(sponsor.id, { name: event.target.value })} />
                   </label>
-                  <button
-                    className="admin-delete"
-                    type="button"
-                    onClick={() => setSponsors((current) => current.filter((item) => item.id !== sponsor.id))}
-                  >
+                  <label>
+                    Tipo de patrocinador
+                    <input type="text" value={sponsor.tipo || ''} onChange={(event) => updateSponsor(sponsor.id, { tipo: event.target.value })} />
+                  </label>
+                  <label>
+                    Cambiar logotipo
+                    <input type="file" accept=".jpg,.jpeg,.png" onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      if (file) updateSponsor(sponsor.id, { logoFile: file, src: URL.createObjectURL(file) })
+                    }} />
+                  </label>
+                  <button className="admin-submit" type="button" onClick={() => saveSponsor(sponsor)}>Guardar cambios</button>
+                  <button className="admin-delete" type="button" onClick={() => toggleSponsor(sponsor)}>
+                    {sponsor.activo ? 'Desactivar en este congreso' : 'Activar en este congreso'}
+                  </button>
+                  <button className="admin-delete-permanent" type="button" onClick={() => deleteSponsor(sponsor)}>
                     Eliminar patrocinador
                   </button>
+                  {!sponsor.activo && <small>Este patrocinador no se muestra en la landing de esta edición.</small>}
                 </article>
               ))}
             </div>
@@ -1390,24 +1403,19 @@ export default function App() {
               <h4>Agregar patrocinador</h4>
               <label>
                 Nombre
-                <input
-                  type="text"
-                  value={newSponsor.name}
-                  onChange={(event) => setNewSponsor((current) => ({ ...current, name: event.target.value }))}
-                  placeholder="Nombre del patrocinador"
-                  required
-                />
+                <input type="text" value={newSponsor.name} onChange={(event) => setNewSponsor((current) => ({ ...current, name: event.target.value }))} placeholder="Nombre del patrocinador" required />
               </label>
-              <ImagePicker
-                src={newSponsor.src}
-                alt="Vista previa del nuevo patrocinador"
-                label={newSponsor.src ? 'Cambiar imagen seleccionada' : 'Seleccionar imagen'}
-                enabled
-                className="new-sponsor-picker"
-                onChange={(src) => setNewSponsor((current) => ({ ...current, src }))}
-              />
-              <button className="admin-submit" type="submit" disabled={!newSponsor.src}>Agregar patrocinador</button>
+              <label>
+                Tipo
+                <input type="text" value={newSponsor.tipo} onChange={(event) => setNewSponsor((current) => ({ ...current, tipo: event.target.value }))} placeholder="Institucional, empresa, proyecto..." />
+              </label>
+              <label>
+                Logotipo
+                <input type="file" accept=".jpg,.jpeg,.png" onChange={(event) => setNewSponsor((current) => ({ ...current, logo: event.target.files?.[0] || null }))} />
+              </label>
+              <button className="admin-submit" type="submit">Agregar patrocinador</button>
             </form>
+            {guardado && <p className="sponsor-feedback">{guardado}</p>}
           </div>
         )}
       </section>

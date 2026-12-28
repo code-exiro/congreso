@@ -9,7 +9,7 @@ import AdminLegalDocumentsPage from "../../features/legalDocuments/pages/AdminLe
 import AdminRolesPrivilegesPage from "../../features/rolesPrivileges/pages/AdminRolesPrivilegesPage";
 import LandingPage from "../../features/landing/pages/LandingPage";
 
-import RegistrarCongresoPage from "../../features/landing/pages/registrarcongreso";
+import RegistrarCongresoPage from "../../features/crear_congreso/registrarcongreso";
 
 
 import ProfilePage from "../../features/profile/pages/ProfilePage";

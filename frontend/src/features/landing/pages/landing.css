@@ -105,7 +105,7 @@ h2.sub {
 }
 
 section {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 72px;
 }
 
 .sec {
@@ -129,7 +129,8 @@ section {
 .hdr {
   position: sticky;
   top: 0;
-  z-index: 90;
+  z-index: 1000;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -138,21 +139,6 @@ section {
   background: var(--navy);
   color: #fff;
   flex-wrap: wrap;
-  transition: transform 0.28s ease, padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hdr--scrolled {
-  padding: 6px 20px;
-  background: color-mix(in srgb, var(--navy) 90%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 24px rgba(10, 13, 20, 0.24);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.hdr--hidden {
-  transform: translateY(-100%);
-  pointer-events: none;
 }
 
 .logo {
@@ -939,7 +925,7 @@ section {
 }
 
 .docs .eyebrow.gold {
-  color: var(--gold);
+  color: #082b4c;
 }
 
 .docs h2 {
@@ -1205,6 +1191,7 @@ section {
 ======================================================== */
 .marquee {
   overflow: hidden;
+  width: 100%;
   margin-top: 20px;
   background: #fff;
   padding: 30px 0;
@@ -1215,6 +1202,21 @@ section {
   display: flex;
   width: max-content;
   animation: slide 35s linear infinite;
+  will-change: transform;
+}
+
+/* Los dos grupos tienen exactamente el mismo ancho. Cada uno ocupa al menos
+   el viewport, por lo que nunca aparece un tramo vacío al terminar el ciclo. */
+.sponsor-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: 36px;
+  width: max-content;
+  min-width: 100vw;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .sponsor-slide {
@@ -1222,13 +1224,34 @@ section {
   flex: 0 0 200px;
   place-items: center;
   min-height: 110px;
-  margin-right: 36px;
+  min-width: 0;
 }
 
 .sponsor-slide img {
+  display: block;
   width: 100%;
   height: 100px;
   object-fit: contain;
+}
+
+.sponsor-fallback {
+  width: 100%;
+  min-height: 100px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: var(--navy, #101f55);
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.sponsor-fallback[hidden] {
+  display: none;
 }
 
 .marquee:hover .track {
@@ -1668,9 +1691,11 @@ footer {
   .admin-form > label {
     width: 100%;
   }
+  .sponsor-set {
+    gap: 24px;
+  }
   .sponsor-slide {
     flex-basis: 150px;
-    margin-right: 24px;
   }
 }
 
@@ -1694,4 +1719,176 @@ footer {
   border-color: #fca5a5;
   background: #fef2f2;
   color: #991b1b;
+}
+.sponsor-image-preview {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.sponsor-admin-card input[type='file'] {
+  max-width: 100%;
+  font-size: 0.78rem;
+}
+
+.sponsor-admin-card.sponsor-disabled {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.sponsor-admin-card > small,
+.sponsor-feedback {
+  color: var(--mut);
+  font-size: 0.82rem;
+}
+
+.gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* Administración de patrocinadores: tarjetas responsivas sin desbordamiento */
+.sponsor-admin {
+  width: min(100% - 32px, 1440px);
+  max-width: 1440px;
+  margin: 28px auto 0;
+  min-width: 0;
+}
+
+.sponsor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.sponsor-admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sponsor-admin-card *,
+.sponsor-form * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sponsor-admin-card > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.sponsor-admin-card input[type='text'],
+.sponsor-admin-card input[type='file'] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sponsor-admin-card input[type='file'] {
+  font-size: clamp(0.68rem, 1vw, 0.8rem);
+}
+
+.sponsor-admin-card .admin-submit,
+.sponsor-admin-card .admin-delete {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sponsor-image-preview {
+  display: block;
+  width: 100%;
+  height: 130px;
+  max-width: 100%;
+  object-fit: contain;
+  padding: 8px;
+  background: #f8fafc;
+}
+
+.sponsor-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+}
+
+.sponsor-form h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.sponsor-form > label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sponsor-form input[type='text'],
+.sponsor-form input[type='file'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sponsor-form .admin-submit {
+  min-height: 42px;
+}
+
+@media (max-width: 600px) {
+  .sponsor-admin {
+    width: min(100% - 24px, 1440px);
+  }
+
+  .sponsor-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* La navegación permanece visible; deja espacio al llegar a cada sección. */
+.landing-page section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* Botón de eliminación permanente, distinto de desactivar por edición. */
+.admin-delete-permanent {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.admin-delete-permanent:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 1040px) {
+  .landing-page section[id] {
+    scroll-margin-top: 110px;
+  }
 }
